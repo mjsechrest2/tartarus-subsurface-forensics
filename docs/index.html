@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TARTARUS — Subsurface 3D Forensics | Pelagos Research</title>
-  <meta name="description" content="Reproducible 3D ground-penetrating radar anomaly detection and blind falsification archive across 347 profiles at Hillside (UK), Antelope Creek 41PT283 (TX), and Shar Shaw Tagà (Yukon, Canada).">
+  <meta name="description" content="Reproducible 3D ground-penetrating radar anomaly detection and blind falsification archive across 357 profiles at Hillside (UK), Antelope Creek 41PT283 (TX), Shar Shaw Tagà (Yukon), and Makgadikgadi Pans (Botswana).">
   <meta name="theme-color" content="#080a0d">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="canonical" href="https://mjsechrest2.github.io/tartarus-subsurface-forensics/">
@@ -12,15 +12,15 @@
   <!-- OpenGraph / X Card -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pelagos Research">
-  <meta property="og:title" content="TARTARUS v1.2 — Subsurface 3D Forensics">
-  <meta property="og:description" content="347 GPR profiles, 9 grids/lines across 3 sites (UK + TX + Yukon), 97 cataloged targets with blind falsification. Open Zenodo datasets.">
+  <meta property="og:title" content="TARTARUS v1.3 — Subsurface 3D Forensics">
+  <meta property="og:description" content="357 GPR profiles, 10 grids/lines across 4 sites (UK + TX + Yukon + Botswana), 117 cataloged targets with blind falsification. Open Zenodo datasets.">
   <meta property="og:url" content="https://mjsechrest2.github.io/tartarus-subsurface-forensics/">
   <meta property="og:image" content="https://mjsechrest2.github.io/tartarus-subsurface-forensics/og-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="TARTARUS v1.2 — Subsurface 3D Forensics">
-  <meta name="twitter:description" content="347 GPR profiles · 97 targets · 2 Tier-1 · 18 Tier-2 · 59 Single-Pass · 18 Killed. 3-site subsurface forensics.">
+  <meta name="twitter:title" content="TARTARUS v1.3 — Subsurface 3D Forensics">
+  <meta name="twitter:description" content="357 GPR profiles · 117 targets · 2 Tier-1 · 18 Tier-2 · 70 Single-Pass · 27 Killed. 4-site subsurface forensics.">
   <meta name="twitter:image" content="https://mjsechrest2.github.io/tartarus-subsurface-forensics/og-preview.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -691,7 +691,7 @@
       <a class="brand" href="#top">
         <span class="brand-dot" aria-hidden="true"></span>
         <span>TARTARUS</span>
-        <span class="brand-sub">v1.2 · PELAGOS RESEARCH</span>
+        <span class="brand-sub">v1.3 · PELAGOS RESEARCH</span>
       </a>
       <nav class="nav" aria-label="Primary navigation">
         <a href="#viewer">3D X-Ray</a>
@@ -711,10 +711,11 @@
         <h1>TARTARUS</h1>
         <p class="hero-lead">
           Open-data 3D Ground-Penetrating Radar (GPR) anomaly extraction and blind 3-channel falsification.
-          Every target below comes directly from raw open GPR surveys across three sites:
-          <strong>Hillside, Lancaster, UK</strong> (6 MALÅ <code>.rd3</code> plots),
-          <strong>41PT283, Potter County, TX</strong> (29 zig-zag ASCII transects), and
-          <strong>Shar Shaw Tagà, Yukon</strong> (multi-frequency <code>200/100/50 MHz</code> SEG-Y lines).
+          Every target below comes directly from raw open GPR surveys across four sites:
+          <strong>Hillside, UK</strong> (6 MALÅ <code>.rd3</code> plots),
+          <strong>41PT283, TX</strong> (29 zig-zag lines),
+          <strong>Shar Shaw Tagà, Yukon</strong> (multi-freq SEG-Y), and
+          <strong>Makgadikgadi Pans, Botswana</strong> (10 Mars-analogue SEG-Y lines).
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#viewer">Launch 3D X-Ray</a>
@@ -722,6 +723,7 @@
           <a class="btn" href="https://zenodo.org/records/8253179" target="_blank" rel="noopener">UK DOI 8253179 ↗</a>
           <a class="btn" href="https://zenodo.org/records/56354" target="_blank" rel="noopener">TX DOI 56354 ↗</a>
           <a class="btn" href="https://zenodo.org/records/10689923" target="_blank" rel="noopener">YK DOI 10689923 ↗</a>
+          <a class="btn" href="https://zenodo.org/records/22256874" target="_blank" rel="noopener">BW DOI 22256874 ↗</a>
         </div>
 
         <div class="kpi-grid" id="kpi-grid">
@@ -884,6 +886,7 @@
               <li>UK DOI: <a href="https://zenodo.org/records/8253179" target="_blank" rel="noopener">10.5281/zenodo.8253179</a></li>
               <li>TX Dataset: Selden Jr., R. Z. (2016). <em>41PT283 GPR</em> · DOI: <a href="https://zenodo.org/records/56354" target="_blank" rel="noopener">10.5281/zenodo.56354</a> (nominal 60 ns / 400 MHz / 0.10 m/ns)</li>
               <li>YK Dataset: Baraer, M. (2024). <em>Shar Shaw Tagà GPR</em> · DOI: <a href="https://zenodo.org/records/10689923" target="_blank" rel="noopener">10.5281/zenodo.10689923</a> (200/100/50 MHz SEG-Y, nominal v=0.12 m/ns)</li>
+              <li>BW Dataset: Franchi, F. et al. <em>Makgadikgadi pans GPR &amp; ERT</em> · DOI: <a href="https://zenodo.org/records/22256874" target="_blank" rel="noopener">10.5281/zenodo.22256874</a> (processed SEG-Y, nominal v=0.10 m/ns; horizontal units = % of trace index)</li>
               <li>Site context: <a href="https://www.churches-uk-ireland.org/towns/l/lancaster.html" target="_blank" rel="noopener">Priory Church of St. Mary, Lancaster</a></li>
             </ul>
           </div>
@@ -907,7 +910,7 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <span>TARTARUS v1.2.0 · Pelagos Research · Subsurface 3D Forensics</span>
+      <span>TARTARUS v1.3.0 · Pelagos Research · Subsurface 3D Forensics</span>
       <span><a href="https://github.com/mjsechrest2/tartarus-subsurface-forensics" target="_blank" rel="noopener">GitHub Source ↗</a> · <a href="https://mjsechrest2.github.io/" target="_blank" rel="noopener">Pelagos Hub ↗</a></span>
     </div>
   </footer>
@@ -1015,7 +1018,7 @@
         const chips = ['ALL'].concat(plotsWithPlates);
         bar.innerHTML = chips.map(code =>
           '<button class="chip' + (code === activePlatePlot ? ' active' : '') + '" data-pplot="' + code + '" type="button">' +
-          (code === 'ALL' ? 'All Plates (' + cat.plates.length + ')' : (code === 'TX' ? 'TX-41PT283' : (code.startsWith('MBT') ? 'YK-' + code : 'Plot ' + code))) +
+          (code === 'ALL' ? 'All Plates (' + cat.plates.length + ')' : (code === 'TX' ? 'TX-41PT283' : (code === 'BW' ? 'BW-MAK' : (code.startsWith('MBT') ? 'YK-' + code : 'Plot ' + code)))) +
           '</button>'
         ).join('');
         bar.querySelectorAll('.chip').forEach(btn => {
