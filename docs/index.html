@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TARTARUS v1.4 — Subsurface 3D &amp; Multi-Physics Forensics | Pelagos Research</title>
+  <title>TARTARUS v1.5 — Subsurface 3D &amp; Multi-Physics Forensics | Pelagos Research</title>
   <meta name="description" content="Reproducible 3D ground-penetrating radar anomaly detection and blind falsification archive across 357 profiles at Hillside (UK), Antelope Creek 41PT283 (TX), Shar Shaw Tagà (Yukon), and Makgadikgadi Pans (Botswana).">
   <meta name="theme-color" content="#080a0d">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -12,14 +12,14 @@
   <!-- OpenGraph / X Card -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pelagos Research">
-  <meta property="og:title" content="TARTARUS v1.4 — Subsurface 3D & Multi-Physics Forensics">
+  <meta property="og:title" content="TARTARUS v1.5 — Subsurface 3D & Multi-Physics Forensics">
   <meta property="og:description" content="357 GPR profiles, 10 grids/lines across 4 sites (UK + TX + Yukon + Botswana), 117 cataloged targets with blind falsification. Open Zenodo datasets.">
   <meta property="og:url" content="https://mjsechrest2.github.io/tartarus-subsurface-forensics/">
   <meta property="og:image" content="https://mjsechrest2.github.io/tartarus-subsurface-forensics/og-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="TARTARUS v1.4 — Subsurface 3D & Multi-Physics Forensics">
+  <meta name="twitter:title" content="TARTARUS v1.5 — Subsurface 3D & Multi-Physics Forensics">
   <meta name="twitter:description" content="357 GPR profiles · 117 targets · 2 Tier-1 · 18 Tier-2 · 70 Single-Pass · 27 Killed. 4-site subsurface forensics.">
   <meta name="twitter:image" content="https://mjsechrest2.github.io/tartarus-subsurface-forensics/og-preview.jpg">
 
@@ -809,6 +809,242 @@
       .wrap { padding: 0 14px; }
       .hero-actions { grid-template-columns: 1fr; }
     }
+  
+    /* === v1.5 Visual Layout, Graphics & Motion === */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 56px 0 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    #hero-radar-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.65;
+      z-index: 0;
+    }
+    .hero .wrap { position: relative; z-index: 2; }
+    .hero-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: center;
+    }
+    .hero-triptych {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .trip-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #05070a;
+      cursor: pointer;
+      aspect-ratio: 16 / 10;
+      transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .trip-card.wide { grid-column: 1 / -1; aspect-ratio: 21 / 9; }
+    .trip-card img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.45s cubic-bezier(0.22,1,0.36,1);
+    }
+    .trip-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 158, 11, 0.65);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(245, 158, 11, 0.14);
+    }
+    .trip-card:hover img { transform: scale(1.04); }
+    .trip-cap {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 18px 10px 7px;
+      background: linear-gradient(transparent, rgba(5,7,10,0.92));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.70rem;
+      color: #f8fafc;
+    }
+    .trip-tag {
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      color: #6ee7b7;
+      font-size: 0.70rem;
+    }
+    .trip-tag.amber {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.52);
+      color: #fcd34d;
+    }
+    .trip-tag.cyan {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.48);
+      color: #7dd3fc;
+    }
+    .nav a.active {
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+    .live-dot {
+      display: inline-block;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulseRing 2.2s ease-out infinite;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+    /* Spotlight Featured Row */
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .spot-card {
+      background: linear-gradient(160deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.24s cubic-bezier(0.22,1,0.36,1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .spot-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 158, 11, 0.55);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.48);
+    }
+    .spot-card img {
+      width: 100%; height: 220px; object-fit: cover; display: block;
+      background: #06080b;
+    }
+    .spot-body { padding: 14px 16px 16px; }
+    .spot-kicker {
+      font-family: var(--font-mono); font-size: 0.72rem;
+      color: var(--amber-soft); margin-bottom: 4px;
+    }
+    .spot-body h3 { margin: 0 0 6px; font-size: 1.05rem; color: #f8fafc; }
+    .spot-body p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.5; }
+    /* Verification Funnel + Site Breakdown Graphics */
+    .viz-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .viz-card {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .viz-card h3 {
+      margin: 0 0 4px; font-size: 0.98rem; color: #f8fafc;
+    }
+    .viz-sub {
+      margin: 0 0 14px; font-size: 0.78rem; color: var(--dim); font-family: var(--font-mono);
+    }
+    .funnel-list { display: flex; flex-direction: column; gap: 9px; }
+    .funnel-row { display: flex; flex-direction: column; gap: 4px; }
+    .funnel-meta {
+      display: flex; justify-content: space-between; font-family: var(--font-mono);
+      font-size: 0.74rem; color: var(--muted);
+    }
+    .funnel-meta strong { color: #f8fafc; }
+    .funnel-track {
+      height: 11px; border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      overflow: hidden;
+    }
+    .funnel-fill {
+      height: 100%; border-radius: 999px;
+      width: 0%;
+      transition: width 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .site-bar-list { display: flex; flex-direction: column; gap: 12px; }
+    .sbar-row { display: flex; flex-direction: column; gap: 5px; }
+    .sbar-head {
+      display: flex; justify-content: space-between; font-family: var(--font-mono);
+      font-size: 0.74rem; color: #e2e8f0;
+    }
+    .sbar-track {
+      display: flex; height: 14px; border-radius: 6px; overflow: hidden;
+      background: rgba(255,255,255,0.05);
+    }
+    .sbar-seg {
+      height: 100%; transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .viz-legend {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;
+      font-family: var(--font-mono); font-size: 0.70rem; color: var(--muted);
+    }
+    .viz-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .lsw { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+    /* Depth vs Sigma scatter canvas */
+    #scatter-wrap {
+      position: relative;
+      width: 100%;
+      height: 270px;
+      margin-top: 16px;
+      background: #06080b;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    #scatter-canvas { width: 100%; height: 100%; display: block; }
+    #scatter-tip {
+      position: absolute;
+      pointer-events: none;
+      display: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(8, 10, 13, 0.95);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #f8fafc;
+      z-index: 5;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    @media (max-width: 900px) {
+      .hero-split, .spotlight-grid, .viz-grid { grid-template-columns: 1fr; }
+      .hero-triptych { margin-top: 8px; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 30px 0 24px; }
+      .spot-card img { height: 180px; }
+      #scatter-wrap { height: 220px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .live-dot { animation: none !important; }
+      .funnel-fill, .sbar-seg { transition: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -817,9 +1053,10 @@
       <a class="brand" href="#top">
         <span class="brand-dot" aria-hidden="true"></span>
         <span>TARTARUS</span>
-        <span class="brand-sub">v1.4 · PELAGOS RESEARCH</span>
+        <span class="brand-sub">v1.5 · PELAGOS RESEARCH</span>
       </a>
       <nav class="nav" aria-label="Primary navigation">
+        <a href="#insights">Insights</a>
         <a href="#viewer">3D X-Ray</a>
         <a href="#plots">Plots</a>
         <a href="#plates">Plates</a>
@@ -832,26 +1069,43 @@
 
   <main id="top">
     <section class="hero">
+      <canvas id="hero-radar-canvas" aria-hidden="true"></canvas>
       <div class="wrap">
-        <div class="kicker">Pelagos Research · Subsurface 3D Forensics</div>
-        <h1>TARTARUS</h1>
-        <p class="hero-lead">
-          Open-data 3D Ground-Penetrating Radar (GPR) anomaly extraction and blind 3-channel falsification.
-          Every target below comes directly from raw open GPR surveys across four sites:
-          <strong>Hillside, UK</strong> (6 MALÅ <code>.rd3</code> plots),
-          <strong>41PT283, TX</strong> (29 zig-zag lines),
-          <strong>Shar Shaw Tagà, Yukon</strong> (multi-freq SEG-Y), and
-          <strong>Makgadikgadi Pans, Botswana</strong> (10 Mars-analogue SEG-Y lines).
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#viewer">Launch 3D X-Ray</a>
-          <a class="btn" href="#catalog">Browse Target Catalog</a>
-        </div>
-        <div class="doi-strip" aria-label="Open Zenodo source datasets">
-          <a class="doi-pill" href="https://zenodo.org/records/8253179" target="_blank" rel="noopener">UK · DOI 8253179 ↗</a>
-          <a class="doi-pill" href="https://zenodo.org/records/56354" target="_blank" rel="noopener">TX · DOI 56354 ↗</a>
-          <a class="doi-pill" href="https://zenodo.org/records/10689923" target="_blank" rel="noopener">YK · DOI 10689923 ↗</a>
-          <a class="doi-pill" href="https://zenodo.org/records/22256874" target="_blank" rel="noopener">BW · DOI 22256874 ↗</a>
+        <div class="hero-split">
+          <div>
+            <div class="kicker"><span class="live-dot" aria-hidden="true"></span>Pelagos Research · 4 Global Sites · GPR + ERT</div>
+            <h1>TARTARUS</h1>
+            <p class="hero-lead">
+              Open-data 3D Ground-Penetrating Radar (GPR) anomaly extraction and blind multi-channel falsification.
+              Every target comes directly from raw field surveys across
+              <strong>Hillside (UK)</strong>, <strong>41PT283 (TX)</strong>,
+              <strong>Shar Shaw Tagà (Yukon)</strong>, and <strong>Makgadikgadi Pans (Botswana)</strong>.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#viewer">Launch 3D X-Ray</a>
+              <a class="btn" href="#catalog">Browse Target Catalog</a>
+            </div>
+            <div class="doi-strip" aria-label="Open Zenodo source datasets">
+              <a class="doi-pill" href="https://zenodo.org/records/8253179" target="_blank" rel="noopener">UK · DOI 8253179 ↗</a>
+              <a class="doi-pill" href="https://zenodo.org/records/56354" target="_blank" rel="noopener">TX · DOI 56354 ↗</a>
+              <a class="doi-pill" href="https://zenodo.org/records/10689923" target="_blank" rel="noopener">YK · DOI 10689923 ↗</a>
+              <a class="doi-pill" href="https://zenodo.org/records/22256874" target="_blank" rel="noopener">BW · DOI 22256874 ↗</a>
+            </div>
+          </div>
+          <div class="hero-triptych" aria-label="Flagship real subsurface evidence">
+            <div class="trip-card wide" data-zoom="./plates/TAR-BW-ERT.png" data-title="TAR-BW-ERT — Makgadikgadi Pans 2D ERT (0.12 Ω·m brine core below resistive cap)">
+              <img src="./plates/TAR-BW-ERT.png" alt="Makgadikgadi Pans inverted 2D ERT cross-sections" loading="eager">
+              <div class="trip-cap"><span>Makgadikgadi · 1.16 km ERT</span><span class="trip-tag cyan">MULTI-PHYSICS</span></div>
+            </div>
+            <div class="trip-card" data-zoom="./plates/TAR-HE-006.png" data-title="TAR-HE-006 — TIER_1_CONFIRMED (Hillside UK, 3-channel verified)">
+              <img src="./plates/TAR-HE-006.png" alt="TAR-HE-006 3-channel verified GPR plate" loading="eager">
+              <div class="trip-cap"><span>TAR-HE-006</span><span class="trip-tag">TIER-1</span></div>
+            </div>
+            <div class="trip-card" data-zoom="./plates/TAR-BW-003.png" data-title="TAR-BW-003 — Dipping reflector (Makgadikgadi Pans, 5.1–13.2 m*, 2.79σ)">
+              <img src="./plates/TAR-BW-003.png" alt="TAR-BW-003 dipping subsurface reflector" loading="eager">
+              <div class="trip-cap"><span>TAR-BW-003</span><span class="trip-tag amber">2.79σ</span></div>
+            </div>
+          </div>
         </div>
 
         <div class="kpi-grid" id="kpi-grid">
@@ -866,7 +1120,61 @@
       </div>
     </section>
 
-    <section id="viewer">
+    <section id="insights" class="reveal">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Flagship Discoveries &amp; Blind Verification Funnel</h2>
+            <p class="sec-sub">Real-time breakdown computed directly from <code>tartarus_catalog.json</code> across all 4 global sites.</p>
+          </div>
+        </div>
+
+        <div class="spotlight-grid">
+          <article class="spot-card" data-zoom="./plates/TAR-HE-006.png" data-title="TAR-HE-006 — Hillside Plot HE, TIER_1_CONFIRMED (Dir1 + Dir2 + 250 MHz)">
+            <img src="./plates/TAR-HE-006.png" alt="TAR-HE-006 Tier-1 Confirmed multi-frequency GPR plate" loading="lazy">
+            <div class="spot-body">
+              <div class="spot-kicker">Hillside, Lancaster UK · TIER_1_CONFIRMED</div>
+              <h3>TAR-HE-006 — 3-Channel Verified Subsurface Mass</h3>
+              <p>Independently reproduced in the primary 500 MHz pass, the 90° orthogonal cross-pass, and the deeper 250 MHz antenna without edge coupling. Click to inspect full-resolution radargram.</p>
+            </div>
+          </article>
+          <article class="spot-card" data-zoom="./plates/TAR-BW-ERT.png" data-title="TAR-BW-ERT — Makgadikgadi Pans inverted 2D ERT (Line A &amp; Line B)">
+            <img src="./plates/TAR-BW-ERT.png" alt="TAR-BW-ERT Makgadikgadi Pans 2D ERT brine core" loading="lazy">
+            <div class="spot-body">
+              <div class="spot-kicker">Makgadikgadi Pans, Botswana · GPR + ERT Multi-Physics</div>
+              <h3>Hypersaline Brine Core Beneath Resistive Cap</h3>
+              <p>36,987 inverted ERT cells reveal a sharp resistive lens (~4.7 Ω·m) at X ≈ 880 m directly over a 0.12 Ω·m brine core, physically explaining shallow GPR attenuation across pan margins.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="viz-grid">
+          <div class="viz-card">
+            <h3>Blind Falsification Funnel</h3>
+            <p class="viz-sub">How raw profiles narrow into honest, strictly gated tiers.</p>
+            <div class="funnel-list" id="funnel-list"></div>
+          </div>
+          <div class="viz-card">
+            <h3>Tier Breakdown by Site</h3>
+            <p class="viz-sub">Only dual-axis multi-frequency grids can reach Tier-1.</p>
+            <div class="site-bar-list" id="site-bar-list"></div>
+            <div class="viz-legend">
+              <span><i class="lsw" style="background:#34d399"></i>Tier-1</span>
+              <span><i class="lsw" style="background:#38bdf8"></i>Tier-2</span>
+              <span><i class="lsw" style="background:#fbbf24"></i>Single-Pass</span>
+              <span><i class="lsw" style="background:#fb7185"></i>Killed</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="scatter-wrap" aria-label="Interactive depth versus peak sigma scatter plot">
+          <canvas id="scatter-canvas"></canvas>
+          <div id="scatter-tip"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewer" class="reveal">
       <div class="wrap">
         <div class="sec-head">
           <div>
@@ -903,7 +1211,7 @@
       </div>
     </section>
 
-    <section id="plots">
+    <section id="plots" class="reveal">
       <div class="wrap">
         <div class="sec-head">
           <div>
@@ -915,7 +1223,7 @@
       </div>
     </section>
 
-    <section id="plates">
+    <section id="plates" class="reveal">
       <div class="wrap">
         <div class="sec-head">
           <div>
@@ -928,7 +1236,7 @@
       </div>
     </section>
 
-    <section id="catalog">
+    <section id="catalog" class="reveal">
       <div class="wrap">
         <div class="sec-head">
           <div>
@@ -978,7 +1286,7 @@
       </div>
     </section>
 
-    <section id="method">
+    <section id="method" class="reveal">
       <div class="wrap">
         <div class="sec-head">
           <div>
@@ -1038,7 +1346,7 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <span>TARTARUS v1.4.0 · Pelagos Research · Subsurface 3D &amp; Multi-Physics Forensics</span>
+      <span>TARTARUS v1.5.0 · Pelagos Research · Subsurface 3D &amp; Multi-Physics Forensics</span>
       <span><a href="https://github.com/mjsechrest2/tartarus-subsurface-forensics" target="_blank" rel="noopener">GitHub Source ↗</a> · <a href="https://mjsechrest2.github.io/" target="_blank" rel="noopener">Pelagos Hub ↗</a></span>
     </div>
   </footer>
@@ -1467,6 +1775,7 @@
       ]).then(([cat, vox]) => {
         catalogData = cat;
         renderKPIs(cat);
+        renderInsightsViz(cat);
         renderPlots(cat);
         renderPlateFilters(cat);
         renderPlates(cat);
@@ -1476,6 +1785,267 @@
         document.getElementById('viewer-status').textContent = 'Failed to load archive data: ' + err.message;
       });
     })();
-  </script>
+  
+      // === v1.5 Animations, Live Radar Canvas & Interactive Data Viz ===
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Live GPR subsurface radar sweep canvas in hero
+      (function initHeroRadar() {
+        const cv = document.getElementById('hero-radar-canvas');
+        if (!cv) return;
+        const ctx = cv.getContext('2d');
+        let w = 0, ht = 0, t = 0;
+        const reflectors = [
+          { x: 0.16, y: 0.44, a: 0.45 }, { x: 0.34, y: 0.62, a: 0.62 },
+          { x: 0.56, y: 0.50, a: 0.72 }, { x: 0.74, y: 0.70, a: 0.50 },
+          { x: 0.88, y: 0.40, a: 0.58 },
+        ];
+        function resize() {
+          const r = cv.parentElement.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = r.width; ht = r.height;
+          cv.width = Math.max(1, w * dpr); cv.height = Math.max(1, ht * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        function draw() {
+          ctx.clearRect(0, 0, w, ht);
+          // Subtle horizon depth grid
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.045)';
+          ctx.lineWidth = 1;
+          for (let gy = 0.22; gy < 1; gy += 0.18) {
+            ctx.beginPath(); ctx.moveTo(0, ht * gy); ctx.lineTo(w, ht * gy); ctx.stroke();
+          }
+          // Diffraction hyperbolas echoing buried anomalies
+          const beamX = ((t * 0.00018) % 1.2 - 0.1) * w;
+          reflectors.forEach(rf => {
+            const cx = rf.x * w, cy = rf.y * ht;
+            const dist = Math.abs(beamX - cx) / Math.max(w * 0.22, 1);
+            const glow = Math.max(0.12, 1 - dist * dist);
+            for (let ring = 0; ring < 3; ring++) {
+              const span = 65 + ring * 26;
+              ctx.beginPath();
+              for (let dx = -span; dx <= span; dx += 4) {
+                const dy = Math.sqrt(dx * dx * 0.42 + (14 + ring * 18) * (14 + ring * 18)) - (14 + ring * 18);
+                const px = cx + dx, py = cy + dy;
+                if (dx === -span) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+              }
+              ctx.strokeStyle = `rgba(245, 158, 11, ${((0.06 + glow * 0.14) * rf.a * (1 - ring * 0.26)).toFixed(3)})`;
+              ctx.lineWidth = ring === 0 ? 1.5 : 1;
+              ctx.stroke();
+            }
+            ctx.beginPath();
+            ctx.arc(cx, cy, 2.2 + glow * 2.0, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(251, 146, 60, ${(0.18 + glow * 0.55).toFixed(3)})`;
+            ctx.fill();
+          });
+          // Vertical scanning radar beam
+          const grad = ctx.createLinearGradient(beamX - 70, 0, beamX + 70, 0);
+          grad.addColorStop(0, 'rgba(245, 158, 11, 0)');
+          grad.addColorStop(0.5, 'rgba(245, 158, 11, 0.11)');
+          grad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(beamX - 70, 0, 140, ht);
+          if (!reducedMotion) { t += 16.6; requestAnimationFrame(draw); }
+        }
+        window.addEventListener('resize', resize);
+        resize(); draw();
+      })();
+
+      // 2. Wire triptych + spotlight zoom clicks
+      document.querySelectorAll('[data-zoom]').forEach(el => {
+        el.addEventListener('click', () => openLightbox(el.dataset.zoom, el.dataset.title));
+      });
+
+      // 3. Smooth count-up helper
+      function countUp(el, target) {
+        if (!el) return;
+        const num = Number(target) || 0;
+        if (reducedMotion || num === 0) { el.textContent = num; return; }
+        const start = performance.now();
+        const dur = 820;
+        function step(now) {
+          const p = Math.min(1, (now - start) / dur);
+          const ease = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(num * ease);
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      // 4. Render funnel, site stacked bars, and depth-vs-sigma scatter plot
+      function renderInsightsViz(cat) {
+        const recs = cat.records || [];
+        const tc = cat.tier_counts || {};
+        // KPI animated count-ups
+        countUp(document.getElementById('kpi-profiles'), cat.total_profiles ?? 0);
+        countUp(document.getElementById('kpi-plots'), (cat.plots || []).length);
+        countUp(document.getElementById('kpi-total'), recs.length);
+        countUp(document.getElementById('kpi-t1'), tc.TIER_1_CONFIRMED ?? 0);
+        countUp(document.getElementById('kpi-t2'), tc.TIER_2_REPRODUCED ?? 0);
+        countUp(document.getElementById('kpi-lead'), tc.SINGLE_PASS_LEAD ?? 0);
+        countUp(document.getElementById('kpi-kill'), tc.KILLED_EDGE_ARTIFACT ?? 0);
+
+        const nPassEdge = recs.filter(r => r.tier !== 'KILLED_EDGE_ARTIFACT').length;
+        const nRepro = (tc.TIER_1_CONFIRMED || 0) + (tc.TIER_2_REPRODUCED || 0);
+        const nT1 = tc.TIER_1_CONFIRMED || 0;
+        const maxF = Math.max(cat.total_profiles || 1, 1);
+        const funnelSteps = [
+          { lbl: 'Raw GPR Profiles Screened', val: cat.total_profiles || 0, color: '#94a3b8', pct: 100 },
+          { lbl: 'Extracted Anomalies Cataloged', val: recs.length, color: '#f59e0b', pct: Math.max(12, recs.length / maxF * 100) },
+          { lbl: 'Passed Edge & Static-Shift Filter', val: nPassEdge, color: '#fbbf24', pct: Math.max(10, nPassEdge / maxF * 100) },
+          { lbl: 'Cross-Pass / Multi-Freq Reproduced', val: nRepro, color: '#38bdf8', pct: Math.max(6, nRepro / maxF * 100) },
+          { lbl: 'Tier-1 Confirmed (All 3 Gates)', val: nT1, color: '#34d399', pct: Math.max(3, nT1 / maxF * 100) },
+        ];
+        const fl = document.getElementById('funnel-list');
+        if (fl) {
+          fl.innerHTML = funnelSteps.map(s => (
+            '<div class="funnel-row">' +
+              '<div class="funnel-meta"><span>' + s.lbl + '</span><strong>' + s.val + '</strong></div>' +
+              '<div class="funnel-track"><div class="funnel-fill" data-w="' + s.pct.toFixed(1) + '" style="background:' + s.color + '"></div></div>' +
+            '</div>'
+          )).join('');
+        }
+
+        // Stacked site breakdown bars
+        const sites = [
+          { key: 'Hillside', label: 'Hillside, UK (6 plots)' },
+          { key: '41PT283', label: '41PT283, Texas' },
+          { key: 'Shar Shaw', label: 'Shar Shaw Tagà, Yukon' },
+          { key: 'Makgadikgadi', label: 'Makgadikgadi, Botswana' },
+        ];
+        const sbl = document.getElementById('site-bar-list');
+        if (sbl) {
+          sbl.innerHTML = sites.map(st => {
+            const sub = recs.filter(r => (r.site || '').includes(st.key));
+            const tot = Math.max(sub.length, 1);
+            const c1 = sub.filter(r => r.tier === 'TIER_1_CONFIRMED').length;
+            const c2 = sub.filter(r => r.tier === 'TIER_2_REPRODUCED').length;
+            const c3 = sub.filter(r => r.tier === 'SINGLE_PASS_LEAD').length;
+            const c4 = sub.filter(r => r.tier === 'KILLED_EDGE_ARTIFACT').length;
+            return (
+              '<div class="sbar-row">' +
+                '<div class="sbar-head"><span>' + st.label + '</span><span>' + sub.length + ' targets</span></div>' +
+                '<div class="sbar-track">' +
+                  '<div class="sbar-seg" style="width:' + (c1/tot*100).toFixed(1) + '%;background:#34d399" title="Tier-1: ' + c1 + '"></div>' +
+                  '<div class="sbar-seg" style="width:' + (c2/tot*100).toFixed(1) + '%;background:#38bdf8" title="Tier-2: ' + c2 + '"></div>' +
+                  '<div class="sbar-seg" style="width:' + (c3/tot*100).toFixed(1) + '%;background:#fbbf24" title="Single-Pass: ' + c3 + '"></div>' +
+                  '<div class="sbar-seg" style="width:' + (c4/tot*100).toFixed(1) + '%;background:#fb7185" title="Killed: ' + c4 + '"></div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        // Depth vs Peak Sigma interactive scatter plot
+        const scv = document.getElementById('scatter-canvas');
+        const tip = document.getElementById('scatter-tip');
+        if (scv && recs.length) {
+          const tierColor = {
+            TIER_1_CONFIRMED: '#34d399', TIER_2_REPRODUCED: '#38bdf8',
+            SINGLE_PASS_LEAD: '#fbbf24', KILLED_EDGE_ARTIFACT: '#fb7185'
+          };
+          const maxD = Math.max(...recs.map(r => r.depth_m || 0), 10);
+          const maxS = Math.max(...recs.map(r => r.peak_sigma || 0), 3.5);
+          let ptsCache = [];
+          function drawScatter() {
+            const rect = scv.parentElement.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const W = rect.width, H = rect.height;
+            scv.width = Math.max(1, W * dpr); scv.height = Math.max(1, H * dpr);
+            const c = scv.getContext('2d');
+            c.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const pl = 44, pr = 18, pt = 28, pb = 32;
+            const pw = W - pl - pr, ph = H - pt - pb;
+            c.clearRect(0, 0, W, H);
+            c.font = '11px "IBM Plex Mono", monospace';
+            c.fillStyle = '#94a3b8';
+            c.fillText('Peak Signal (σ) vs. Depth (m) — hover or tap any target', pl, 17);
+            // Axes grid
+            c.strokeStyle = 'rgba(255,255,255,0.06)';
+            c.lineWidth = 1;
+            for (let i = 0; i <= 4; i++) {
+              const yy = pt + (ph * i / 4);
+              c.beginPath(); c.moveTo(pl, yy); c.lineTo(W - pr, yy); c.stroke();
+              const val = (maxS * (1 - i / 4)).toFixed(1);
+              c.fillStyle = '#64748b'; c.fillText(val + 'σ', 6, yy + 4);
+            }
+            for (let i = 0; i <= 4; i++) {
+              const xx = pl + (pw * i / 4);
+              c.beginPath(); c.moveTo(xx, pt); c.lineTo(xx, pt + ph); c.stroke();
+              const dv = (maxD * i / 4).toFixed(0);
+              c.fillStyle = '#64748b'; c.fillText(dv + 'm', xx - 10, H - 10);
+            }
+            ptsCache = recs.map(r => {
+              const px = pl + Math.min(1, (r.depth_m || 0) / maxD) * pw;
+              const py = pt + (1 - Math.min(1, (r.peak_sigma || 0) / maxS)) * ph;
+              const rad = r.tier === 'TIER_1_CONFIRMED' ? 6.2 : (r.tier === 'TIER_2_REPRODUCED' ? 4.8 : 3.8);
+              c.beginPath(); c.arc(px, py, rad, 0, Math.PI * 2);
+              c.fillStyle = tierColor[r.tier] || '#94a3b8';
+              c.globalAlpha = r.tier === 'TIER_1_CONFIRMED' ? 1.0 : 0.78;
+              c.fill();
+              c.globalAlpha = 1.0;
+              if (r.tier === 'TIER_1_CONFIRMED') {
+                c.strokeStyle = '#ffffff'; c.lineWidth = 1.4; c.stroke();
+              }
+              return { px, py, rad, r };
+            });
+          }
+          function showTip(clientX, clientY) {
+            const rect = scv.getBoundingClientRect();
+            const mx = clientX - rect.left, my = clientY - rect.top;
+            let best = null, bd = 14;
+            ptsCache.forEach(p => {
+              const d = Math.hypot(mx - p.px, my - p.py);
+              if (d < bd) { bd = d; best = p; }
+            });
+            if (best && tip) {
+              tip.style.display = 'block';
+              tip.style.left = Math.min(rect.width - 190, Math.max(8, best.px + 10)) + 'px';
+              tip.style.top = Math.max(8, best.py - 36) + 'px';
+              tip.textContent = best.r.id + ' · ' + best.r.depth_m + 'm · ' + best.r.peak_sigma + 'σ · ' + best.r.tier;
+            } else if (tip) {
+              tip.style.display = 'none';
+            }
+          }
+          scv.addEventListener('mousemove', e => showTip(e.clientX, e.clientY));
+          scv.addEventListener('touchstart', e => { if (e.touches[0]) showTip(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+          scv.addEventListener('mouseleave', () => { if (tip) tip.style.display = 'none'; });
+          window.addEventListener('resize', drawScatter);
+          drawScatter();
+        }
+
+        // Trigger funnel bar fills when visible
+        requestAnimationFrame(() => {
+          document.querySelectorAll('.funnel-fill').forEach(bar => {
+            bar.style.width = bar.dataset.w + '%';
+          });
+        });
+      }
+
+      // 5. Scroll reveal + sticky nav active scroll-spy
+      (function initScrollChoreography() {
+        const els = document.querySelectorAll('.reveal');
+        if (reducedMotion || !('IntersectionObserver' in window)) {
+          els.forEach(e => e.classList.add('in'));
+          return;
+        }
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(en => {
+            if (en.isIntersecting) { en.target.classList.add('in'); obs.unobserve(en.target); }
+          });
+        }, { threshold: 0.08 });
+        els.forEach(e => obs.observe(e));
+
+        const navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
+        const secs = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+        window.addEventListener('scroll', () => {
+          const y = window.scrollY + 120;
+          let cur = secs[0];
+          secs.forEach(s => { if (s.offsetTop <= y) cur = s; });
+          navLinks.forEach(a => a.classList.toggle('active', cur && a.getAttribute('href') === '#' + cur.id));
+        }, { passive: true });
+      })();
+
+    </script>
 </body>
 </html>
