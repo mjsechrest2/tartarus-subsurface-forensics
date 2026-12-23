@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TARTARUS — Subsurface 3D Forensics | Pelagos Research</title>
+  <title>TARTARUS v1.4 — Subsurface 3D &amp; Multi-Physics Forensics | Pelagos Research</title>
   <meta name="description" content="Reproducible 3D ground-penetrating radar anomaly detection and blind falsification archive across 357 profiles at Hillside (UK), Antelope Creek 41PT283 (TX), Shar Shaw Tagà (Yukon), and Makgadikgadi Pans (Botswana).">
   <meta name="theme-color" content="#080a0d">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -683,6 +683,132 @@
       font-size: 0.9em;
       color: #e5e7eb;
     }
+  
+    /* === v1.4 UI Polish & Mobile Responsiveness === */
+    section[id] { scroll-margin-top: 76px; }
+    .hero {
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 0%, rgba(245, 158, 11, 0.11), transparent 72%),
+        radial-gradient(ellipse 45% 40% at 85% 20%, rgba(56, 189, 248, 0.05), transparent 70%);
+    }
+    .doi-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .doi-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+    }
+    .doi-pill:hover {
+      border-color: rgba(245, 158, 11, 0.55);
+      color: var(--amber-soft);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .audit-chip {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.38);
+      color: #fda4af;
+      font-family: var(--font-mono);
+      font-size: 0.70rem;
+      vertical-align: middle;
+    }
+    .ert-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.40);
+      color: #7dd3fc;
+      font-family: var(--font-mono);
+      font-size: 0.70rem;
+    }
+    .kpi, .plot-card, .plate-card {
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .plate-card:hover, .plot-card:hover {
+      border-color: rgba(245, 158, 11, 0.42);
+      transform: translateY(-2px);
+    }
+    .table-wrap { -webkit-overflow-scrolling: touch; }
+    .nav {
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+    .btn, .chip, .nav a, .plate-card {
+      -webkit-tap-highlight-color: transparent;
+    }
+    @media (max-width: 640px) {
+      .topbar-inner {
+        flex-wrap: nowrap;
+        gap: 10px;
+        padding: 10px 0;
+      }
+      .brand-sub { display: none; }
+      .nav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+        gap: 4px;
+        padding-bottom: 2px;
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .nav a {
+        flex: 0 0 auto;
+        padding: 8px 10px;
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.74rem;
+      }
+      .hero { padding: 34px 0 26px; }
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .hero-actions .btn {
+        justify-content: center;
+        min-height: 44px;
+        font-size: 0.84rem;
+        padding: 10px 12px;
+      }
+      .doi-strip { gap: 6px; }
+      .doi-pill { min-height: 34px; padding: 6px 10px; }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .kpi:last-child { grid-column: 1 / -1; }
+      .chip { min-height: 38px; padding: 7px 12px; }
+      .ctrl-btns .btn { min-height: 42px; }
+      .plots-grid { grid-template-columns: 1fr; }
+      .plates-grid { grid-template-columns: 1fr; }
+      .lightbox { padding: 12px; }
+      .lb-bar { flex-direction: column; align-items: flex-start; gap: 8px; }
+      #lb-close { min-height: 40px; width: 100%; justify-content: center; }
+    }
+    @media (max-width: 400px) {
+      .wrap { padding: 0 14px; }
+      .hero-actions { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -720,20 +846,22 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="#viewer">Launch 3D X-Ray</a>
           <a class="btn" href="#catalog">Browse Target Catalog</a>
-          <a class="btn" href="https://zenodo.org/records/8253179" target="_blank" rel="noopener">UK DOI 8253179 ↗</a>
-          <a class="btn" href="https://zenodo.org/records/56354" target="_blank" rel="noopener">TX DOI 56354 ↗</a>
-          <a class="btn" href="https://zenodo.org/records/10689923" target="_blank" rel="noopener">YK DOI 10689923 ↗</a>
-          <a class="btn" href="https://zenodo.org/records/22256874" target="_blank" rel="noopener">BW DOI 22256874 ↗</a>
+        </div>
+        <div class="doi-strip" aria-label="Open Zenodo source datasets">
+          <a class="doi-pill" href="https://zenodo.org/records/8253179" target="_blank" rel="noopener">UK · DOI 8253179 ↗</a>
+          <a class="doi-pill" href="https://zenodo.org/records/56354" target="_blank" rel="noopener">TX · DOI 56354 ↗</a>
+          <a class="doi-pill" href="https://zenodo.org/records/10689923" target="_blank" rel="noopener">YK · DOI 10689923 ↗</a>
+          <a class="doi-pill" href="https://zenodo.org/records/22256874" target="_blank" rel="noopener">BW · DOI 22256874 ↗</a>
         </div>
 
         <div class="kpi-grid" id="kpi-grid">
           <div class="kpi"><div class="kpi-val" id="kpi-profiles">—</div><div class="kpi-lbl">GPR Profiles</div></div>
-          <div class="kpi"><div class="kpi-val" id="kpi-plots">—</div><div class="kpi-lbl">Survey Plots</div></div>
+          <div class="kpi"><div class="kpi-val" id="kpi-plots">—</div><div class="kpi-lbl">Grids &amp; Lines</div></div>
           <div class="kpi"><div class="kpi-val c-amber" id="kpi-total">—</div><div class="kpi-lbl">Catalog Targets</div></div>
           <div class="kpi"><div class="kpi-val c-emerald" id="kpi-t1">—</div><div class="kpi-lbl">Tier-1 Confirmed</div></div>
           <div class="kpi"><div class="kpi-val c-cyan" id="kpi-t2">—</div><div class="kpi-lbl">Tier-2 Reproduced</div></div>
           <div class="kpi"><div class="kpi-val c-lead" id="kpi-lead">—</div><div class="kpi-lbl">Single-Pass Lead</div></div>
-          <div class="kpi"><div class="kpi-val c-rose" id="kpi-kill">—</div><div class="kpi-lbl">Killed Edge</div></div>
+          <div class="kpi"><div class="kpi-val c-rose" id="kpi-kill">—</div><div class="kpi-lbl">Killed / Artifact</div></div>
         </div>
       </div>
     </section>
@@ -779,7 +907,7 @@
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <h2>Surveyed Plots (HA – HF)</h2>
+            <h2>Surveyed Grids &amp; Lines (4 Sites)</h2>
             <p class="sec-sub" id="plots-summary">Loading surveyed grid footprints and BNG origins…</p>
           </div>
         </div>
@@ -1042,16 +1170,22 @@
           const rec = byId[id];
           const loading = idx < 4 ? 'eager' : 'lazy';
           const tier = rec ? tierPill(rec.tier) : '';
-          const meta = rec
-            ? 'Depth ' + fmt(rec.depth_m) + ' m · Vol ' + fmt(rec.volume_m3) + ' m³ · Peak ' + fmt(rec.peak_sigma) + ' σ'
-            : 'Subsurface evidence plate';
+          const isErt = (id === 'TAR-BW-ERT');
+          const ertBadge = isErt ? '<span class="ert-badge">MULTI-PHYSICS ERT</span>' : '';
+          const meta = isErt
+            ? 'Line A &amp; B · 1.16 km × ~100 m depth · ρ = 0.12–5.0 Ω·m'
+            : (rec
+                ? (rec.audit_flag === 'TOPO_STATIC_SHIFT_ARTIFACT'
+                    ? 'Audited topo static-shift kill · ' + fmt(rec.depth_m) + ' m*'
+                    : ('Depth ' + fmt(rec.depth_m) + (rec.depth_nominal ? ' m*' : ' m') + ' · Peak ' + fmt(rec.peak_sigma) + ' σ'))
+                : 'Subsurface evidence plate');
           return (
             '<figure class="plate-card" data-src="./plates/' + fname + '" data-title="' + id + ' — ' + meta + '">' +
               '<div class="plate-img-wrap">' +
                 '<img src="./plates/' + fname + '" alt="TARTARUS evidence plate ' + id + '" loading="' + loading + '">' +
               '</div>' +
               '<figcaption class="plate-cap">' +
-                '<span class="plate-id">' + id + '</span>' + tier +
+                '<span class="plate-id">' + id + '</span>' + (tier || ertBadge) +
                 '<span class="plate-sub">' + meta + '</span>' +
               '</figcaption>' +
             '</figure>'
@@ -1069,7 +1203,11 @@
         const rows = (catalogData.records || []).filter(r => {
           if (activeTier !== 'ALL' && r.tier !== activeTier) return false;
           if (activePlot !== 'ALL' && r.plot !== activePlot) return false;
-          if (q && !(r.id.toLowerCase().includes(q) || (r.morphology || '').toLowerCase().includes(q))) return false;
+          if (q) {
+            const hay = [r.id, r.plot, r.site, r.tier, r.morphology, r.source_line, r.audit_flag, r.audit_note]
+              .filter(Boolean).join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
           return true;
         });
 
@@ -1101,7 +1239,7 @@
             '<td>' + fmt(r.peak_sigma) + '</td>' +
             '<td>' + fmt(r.ortho_dir1_peak_sigma) + '</td>' +
             '<td>' + fmt(r.freq250_peak_sigma) + '</td>' +
-            '<td>' + (r.morphology || '—') + '</td>' +
+            '<td>' + (r.morphology || '—') + (r.audit_flag === 'TOPO_STATIC_SHIFT_ARTIFACT' ? '<span class="audit-chip">TOPO SHIFT</span>' : '') + '</td>' +
           '</tr>'
         )).join('');
       }
