@@ -1,0 +1,1332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TARTARUS — Subsurface 3D Forensics | Pelagos Research</title>
+  <meta name="description" content="Reproducible 3D ground-penetrating radar anomaly detection and blind 3-channel falsification archive across 312 MALÅ GPR profiles at Hillside, Lancaster, UK.">
+  <meta name="theme-color" content="#080a0d">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="canonical" href="https://mjsechrest2.github.io/tartarus-subsurface-forensics/">
+
+  <!-- OpenGraph / X Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pelagos Research">
+  <meta property="og:title" content="TARTARUS v1.0 — Subsurface 3D Forensics">
+  <meta property="og:description" content="312 MALÅ GPR profiles, 6 surveyed plots, 71 cataloged targets with blind 3-channel falsification. Open Zenodo dataset (10.5281/zenodo.8253179).">
+  <meta property="og:url" content="https://mjsechrest2.github.io/tartarus-subsurface-forensics/">
+  <meta property="og:image" content="https://mjsechrest2.github.io/tartarus-subsurface-forensics/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TARTARUS v1.0 — Subsurface 3D Forensics">
+  <meta name="twitter:description" content="312 GPR profiles · 71 targets · 2 Tier-1 · 18 Tier-2 · 16 killed edge artifacts. Blind 3-channel subsurface forensics.">
+  <meta name="twitter:image" content="https://mjsechrest2.github.io/tartarus-subsurface-forensics/og-preview.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080a0d;
+      --surface: #0f1319;
+      --surface-2: #141a23;
+      --border: #1e2733;
+      --border-strong: #2e3b4d;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --dim: #7c8798;
+      --amber: #f59e0b;
+      --amber-soft: #fb923c;
+      --emerald: #34d399;
+      --cyan: #38bdf8;
+      --lead: #fbbf24;
+      --rose: #fb7185;
+      --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius: 12px;
+      --max-w: 1220px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse 80% 40% at 50% -10%, rgba(245, 158, 11, 0.09), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--amber-soft); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    img { max-width: 100%; display: block; }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(8, 10, 13, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 0.98rem;
+      white-space: nowrap;
+    }
+    .brand:hover { text-decoration: none; }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.8);
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--amber);
+      letter-spacing: 0.06em;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .nav a:hover { color: var(--text); text-decoration: none; }
+
+    .nav .hub-link {
+      padding: 5px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      color: var(--text);
+    }
+    .nav .hub-link:hover {
+      border-color: var(--amber);
+      color: var(--amber-soft);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2.1rem, 6vw, 3.6rem);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-lead {
+      margin: 0 0 24px;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: clamp(0.98rem, 2.2vw, 1.12rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover {
+      border-color: var(--amber);
+      background: var(--surface-2);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #080a0d;
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background: var(--amber-soft);
+      border-color: var(--amber-soft);
+      color: #080a0d;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+      gap: 10px;
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      min-width: 0;
+    }
+
+    .kpi-val {
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .kpi-lbl {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .c-emerald { color: var(--emerald); }
+    .c-cyan { color: var(--cyan); }
+    .c-amber { color: var(--amber-soft); }
+    .c-lead { color: var(--lead); }
+    .c-rose { color: var(--rose); }
+
+    /* Sections */
+    section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+      letter-spacing: -0.02em;
+    }
+
+    .sec-sub {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 720px;
+    }
+
+    /* 3D Viewer */
+    .viewer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .viewer-stage {
+      position: relative;
+      width: 100%;
+      height: 430px;
+      background: radial-gradient(circle at 50% 45%, #121824 0%, #07090c 85%);
+      touch-action: none;
+    }
+
+    @media (max-width: 560px) {
+      .viewer-stage { height: 340px; }
+    }
+
+    .viewer-hud {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      background: rgba(8, 10, 13, 0.78);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 5px 9px;
+      color: var(--muted);
+    }
+
+    .viewer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .ctrl {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 160px;
+      flex: 1 1 160px;
+    }
+
+    .ctrl label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .ctrl input[type="range"] {
+      width: 100%;
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
+
+    .ctrl-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Plots Grid */
+    .plots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .plot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .plot-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .plot-code {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .plot-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .plot-badge.mf {
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--emerald);
+      background: rgba(52, 211, 153, 0.08);
+    }
+
+    .plot-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--dim);
+      line-height: 1.5;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .pill-t1 { background: rgba(52, 211, 153, 0.14); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .pill-t2 { background: rgba(56, 189, 248, 0.14); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .pill-lead { background: rgba(251, 191, 36, 0.12); color: var(--lead); border: 1px solid rgba(251, 191, 36, 0.3); }
+    .pill-kill { background: rgba(251, 113, 133, 0.12); color: var(--rose); border: 1px solid rgba(251, 113, 133, 0.32); }
+
+    /* Filters */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .chip:hover { color: var(--text); border-color: var(--amber); }
+    .chip.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #080a0d;
+      font-weight: 600;
+    }
+
+    .select-input, .search-input {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+    .select-input:focus, .search-input:focus { border-color: var(--amber); }
+    .search-input { min-width: 170px; flex: 1 1 170px; max-width: 280px; }
+
+    /* Evidence Gallery */
+    .plates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .plate-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .plate-card:hover {
+      border-color: var(--amber);
+      transform: translateY(-2px);
+    }
+
+    .plate-img-wrap {
+      background: #06080b;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .plate-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .plate-cap {
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .plate-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .plate-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--dim);
+      width: 100%;
+    }
+
+    /* Table */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      min-width: 720px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    th:hover { color: var(--amber-soft); }
+
+    tbody tr:hover { background: rgba(245, 158, 11, 0.04); }
+
+    .dl-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    /* Methodology */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .method-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .method-box h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--amber-soft);
+    }
+
+    .method-box p, .method-box li {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .method-box ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .honest-banner {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      background: rgba(245, 158, 11, 0.07);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      font-size: 0.88rem;
+      color: #fde68a;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 7, 10, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 80vh;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #06080b;
+    }
+    .lb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 960px;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      padding: 28px 0 40px;
+      color: var(--dim);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      color: #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>TARTARUS</span>
+        <span class="brand-sub">v1.0 · PELAGOS RESEARCH</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#viewer">3D X-Ray</a>
+        <a href="#plots">Plots</a>
+        <a href="#plates">Plates</a>
+        <a href="#catalog">Catalog</a>
+        <a href="#method">Method</a>
+        <a class="hub-link" href="https://mjsechrest2.github.io/" target="_blank" rel="noopener">All Programs ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="kicker">Pelagos Research · Subsurface 3D Forensics</div>
+        <h1>TARTARUS</h1>
+        <p class="hero-lead">
+          Open-data 3D Ground-Penetrating Radar (GPR) anomaly extraction and blind 3-channel falsification.
+          Every target below comes directly from raw MALÅ <code>.rd3</code> radargrams surveyed across six plots at
+          <strong>Hillside, Lancaster, UK</strong> (<code>SD 472 619</code>) beside the Priory Church of St. Mary.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#viewer">Launch 3D X-Ray</a>
+          <a class="btn" href="#catalog">Browse Target Catalog</a>
+          <a class="btn" href="https://zenodo.org/records/8253179" target="_blank" rel="noopener">Zenodo DOI 10.5281/zenodo.8253179 ↗</a>
+        </div>
+
+        <div class="kpi-grid" id="kpi-grid">
+          <div class="kpi"><div class="kpi-val" id="kpi-profiles">—</div><div class="kpi-lbl">GPR Profiles</div></div>
+          <div class="kpi"><div class="kpi-val" id="kpi-plots">—</div><div class="kpi-lbl">Survey Plots</div></div>
+          <div class="kpi"><div class="kpi-val c-amber" id="kpi-total">—</div><div class="kpi-lbl">Catalog Targets</div></div>
+          <div class="kpi"><div class="kpi-val c-emerald" id="kpi-t1">—</div><div class="kpi-lbl">Tier-1 Confirmed</div></div>
+          <div class="kpi"><div class="kpi-val c-cyan" id="kpi-t2">—</div><div class="kpi-lbl">Tier-2 Reproduced</div></div>
+          <div class="kpi"><div class="kpi-val c-lead" id="kpi-lead">—</div><div class="kpi-lbl">Single-Pass Lead</div></div>
+          <div class="kpi"><div class="kpi-val c-rose" id="kpi-kill">—</div><div class="kpi-lbl">Killed Edge</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewer">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Interactive 3D Subsurface X-Ray — Plot HE</h2>
+            <p class="sec-sub">
+              6,500 high-amplitude 3D radar voxels from Plot <code>HE</code> (7.6 × 24.0 m, 101 profiles across Dir1, Dir2, and 250 MHz).
+              Drag to orbit, scroll/pinch to zoom. Emerald bounding boxes mark <code>TIER_1_CONFIRMED</code> anomalies.
+            </p>
+          </div>
+        </div>
+
+        <div class="viewer-card">
+          <div class="viewer-stage" id="viewer-stage">
+            <div class="viewer-hud">
+              <div class="hud-pill" id="viewer-status">Loading 3D radar cube…</div>
+              <div class="hud-pill">v = 0.09 m/ns · Depth inverted (+down)</div>
+            </div>
+          </div>
+          <div class="viewer-controls">
+            <div class="ctrl">
+              <label for="sigma-slider"><span>Amplitude Floor (σ)</span><span id="sigma-val">1.60 σ</span></label>
+              <input id="sigma-slider" type="range" min="1.20" max="2.60" step="0.05" value="1.60">
+            </div>
+            <div class="ctrl">
+              <label for="depth-slider"><span>Max Depth Cut (m)</span><span id="depth-val">2.40 m</span></label>
+              <input id="depth-slider" type="range" min="0.50" max="2.50" step="0.05" value="2.40">
+            </div>
+            <div class="ctrl-btns">
+              <button class="btn" id="toggle-boxes" type="button">Hide Tier-1 Boxes</button>
+              <button class="btn" id="reset-cam" type="button">Reset View</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plots">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Surveyed Plots (HA – HF)</h2>
+            <p class="sec-sub" id="plots-summary">Loading surveyed grid footprints and BNG origins…</p>
+          </div>
+        </div>
+        <div class="plots-grid" id="plots-grid"></div>
+      </div>
+    </section>
+
+    <section id="plates">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Evidence Plates</h2>
+            <p class="sec-sub">Multi-slice radar evidence plates generated directly from raw 3D cubes. Tap any plate to inspect full resolution.</p>
+          </div>
+        </div>
+        <div class="filter-bar" id="plate-filters"></div>
+        <div class="plates-grid" id="plates-grid"></div>
+      </div>
+    </section>
+
+    <section id="catalog">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Verified Target Catalog</h2>
+            <p class="sec-sub">Click any column header to sort. All records carry <code>geological_confirmation: false</code>.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="tier-filters">
+          <button class="chip active" data-tier="ALL" type="button">ALL</button>
+          <button class="chip" data-tier="TIER_1_CONFIRMED" type="button">TIER_1_CONFIRMED</button>
+          <button class="chip" data-tier="TIER_2_REPRODUCED" type="button">TIER_2_REPRODUCED</button>
+          <button class="chip" data-tier="SINGLE_PASS_LEAD" type="button">SINGLE_PASS_LEAD</button>
+          <button class="chip" data-tier="KILLED_EDGE_ARTIFACT" type="button">KILLED_EDGE_ARTIFACT</button>
+          <select id="plot-select" class="select-input" aria-label="Filter by plot">
+            <option value="ALL">All Plots</option>
+          </select>
+          <input id="search-input" class="search-input" type="search" placeholder="Search ID or morphology…">
+        </div>
+
+        <div class="table-card">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th data-sort="id">ID</th>
+                  <th data-sort="plot">Plot</th>
+                  <th data-sort="tier">Tier</th>
+                  <th data-sort="depth_m">Depth (m)</th>
+                  <th data-sort="volume_m3">Vol (m³)</th>
+                  <th data-sort="peak_sigma">Peak σ</th>
+                  <th data-sort="ortho_dir1_peak_sigma">Ortho σ</th>
+                  <th data-sort="freq250_peak_sigma">250 MHz σ</th>
+                  <th data-sort="morphology">Morphology</th>
+                </tr>
+              </thead>
+              <tbody id="catalog-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="dl-row">
+          <a class="btn" href="./data/tartarus_catalog.json" download>Download JSON</a>
+          <a class="btn" href="./data/tartarus_targets.csv" download>Download CSV</a>
+          <a class="btn" href="./data/tartarus_targets.geojson" download>Download GeoJSON (WGS84)</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="method">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Methodology &amp; Falsification Standard</h2>
+            <p class="sec-sub">Built to kill false positives before promoting a single subsurface target.</p>
+          </div>
+        </div>
+        <div class="method-grid">
+          <div class="method-box">
+            <h3>1. Signal Conditioning</h3>
+            <p>Each raw MALÅ <code>.rd3</code> radargram is streamed directly from the Zenodo archive with its paired <code>.rad</code> header.</p>
+            <ul>
+              <li>First-break time-zero alignment &amp; mean-trace background removal</li>
+              <li>Log-compressed z-score normalization per depth slice</li>
+              <li>3D voxel gridding assuming uniform velocity <code>0.09 m/ns</code></li>
+            </ul>
+          </div>
+          <div class="method-box">
+            <h3>2. Blind 3-Channel Verification</h3>
+            <p>Connected 3D voxel clusters extracted in the primary pass are tested blindly against independent channels:</p>
+            <ul>
+              <li><code>TIER_1_CONFIRMED</code>: reproduced in orthogonal grid <em>and</em> 250 MHz low-frequency channel</li>
+              <li><code>TIER_2_REPRODUCED</code>: reproduced in orthogonal grid (no multi-frequency confirmation)</li>
+              <li><code>SINGLE_PASS_LEAD</code>: visible in primary pass only</li>
+              <li><code>KILLED_EDGE_ARTIFACT</code>: intersects survey boundary margin</li>
+            </ul>
+          </div>
+          <div class="method-box">
+            <h3>3. Source &amp; Reproducibility</h3>
+            <p>All outputs are CI-gated by <code>tartarus/ci_gate.py</code> and verified against unit tests.</p>
+            <ul>
+              <li>Dataset: Binley, A. (2023). <em>Hillside GPR dataset</em></li>
+              <li>DOI: <a href="https://zenodo.org/records/8253179" target="_blank" rel="noopener">10.5281/zenodo.8253179</a></li>
+              <li>Site context: <a href="https://www.churches-uk-ireland.org/towns/l/lancaster.html" target="_blank" rel="noopener">Priory Church of St. Mary, Lancaster</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="honest-banner">
+          <strong>Honest Science Notice:</strong> Every target in this archive has <code>geological_confirmation = false</code>.
+          Ground-penetrating radar detects <em>dielectric contrasts</em> (stone vs. clay, void vs. soil, buried utilities, roots, or rubble) —
+          it cannot prove archaeological origin without independent excavation or coring.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Evidence plate zoom">
+    <div class="lb-bar">
+      <span id="lb-title">Plate</span>
+      <button class="btn" id="lb-close" type="button">Close (Esc)</button>
+    </div>
+    <img id="lb-img" src="" alt="">
+  </div>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>TARTARUS v1.0.0 · Pelagos Research · Subsurface 3D Forensics</span>
+      <span><a href="https://github.com/mjsechrest2/tartarus-subsurface-forensics" target="_blank" rel="noopener">GitHub Source ↗</a> · <a href="https://mjsechrest2.github.io/" target="_blank" rel="noopener">Pelagos Hub ↗</a></span>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    (function () {
+      const TIER_CLASS = {
+        TIER_1_CONFIRMED: 'pill-t1',
+        TIER_2_REPRODUCED: 'pill-t2',
+        SINGLE_PASS_LEAD: 'pill-lead',
+        KILLED_EDGE_ARTIFACT: 'pill-kill'
+      };
+
+      const TIER_SHORT = {
+        TIER_1_CONFIRMED: 'TIER-1',
+        TIER_2_REPRODUCED: 'TIER-2',
+        SINGLE_PASS_LEAD: 'LEAD',
+        KILLED_EDGE_ARTIFACT: 'KILLED'
+      };
+
+      let catalogData = null;
+      let activeTier = 'ALL';
+      let activePlot = 'ALL';
+      let activePlatePlot = 'ALL';
+      let searchTerm = '';
+      let sortKey = 'tier';
+      let sortAsc = true;
+
+      const TIER_RANK = {
+        TIER_1_CONFIRMED: 0,
+        TIER_2_REPRODUCED: 1,
+        SINGLE_PASS_LEAD: 2,
+        KILLED_EDGE_ARTIFACT: 3
+      };
+
+      function fmt(val, digits = 2) {
+        if (val === null || val === undefined || Number.isNaN(Number(val))) return '—';
+        return Number(val).toFixed(digits);
+      }
+
+      function tierPill(tier) {
+        const cls = TIER_CLASS[tier] || 'pill-lead';
+        return '<span class="pill ' + cls + '">' + (TIER_SHORT[tier] || tier) + '</span>';
+      }
+
+      function renderKPIs(cat) {
+        const tc = cat.tier_counts || {};
+        document.getElementById('kpi-profiles').textContent = cat.total_profiles ?? '—';
+        document.getElementById('kpi-plots').textContent = (cat.plots || []).length;
+        document.getElementById('kpi-total').textContent = (cat.records || []).length;
+        document.getElementById('kpi-t1').textContent = tc.TIER_1_CONFIRMED ?? 0;
+        document.getElementById('kpi-t2').textContent = tc.TIER_2_REPRODUCED ?? 0;
+        document.getElementById('kpi-lead').textContent = tc.SINGLE_PASS_LEAD ?? 0;
+        document.getElementById('kpi-kill').textContent = tc.KILLED_EDGE_ARTIFACT ?? 0;
+      }
+
+      function renderPlots(cat) {
+        const summaryEl = document.getElementById('plots-summary');
+        summaryEl.textContent =
+          cat.total_area_m2 + ' m² total surveyed area across ' +
+          cat.plots.length + ' plots (' + cat.total_profiles + ' MALÅ .rd3 profiles).';
+
+        const grid = document.getElementById('plots-grid');
+        grid.innerHTML = cat.plots.map(p => {
+          const t = p.tiers || {};
+          const pills = [];
+          if (t.TIER_1_CONFIRMED) pills.push('<span class="pill pill-t1">' + t.TIER_1_CONFIRMED + ' TIER-1</span>');
+          if (t.TIER_2_REPRODUCED) pills.push('<span class="pill pill-t2">' + t.TIER_2_REPRODUCED + ' TIER-2</span>');
+          if (t.SINGLE_PASS_LEAD) pills.push('<span class="pill pill-lead">' + t.SINGLE_PASS_LEAD + ' LEAD</span>');
+          if (t.KILLED_EDGE_ARTIFACT) pills.push('<span class="pill pill-kill">' + t.KILLED_EDGE_ARTIFACT + ' KILLED</span>');
+          return (
+            '<article class="plot-card">' +
+              '<div class="plot-top">' +
+                '<div class="plot-code">Plot ' + p.code + '</div>' +
+                '<div class="plot-badge' + (p.has_multifreq ? ' mf' : '') + '">' +
+                  (p.has_multifreq ? 'MULTI-FREQ' : 'SINGLE-FREQ') +
+                '</div>' +
+              '</div>' +
+              '<div class="plot-meta">' +
+                p.size_m + ' m (' + p.area_m2 + ' m²) · ' + p.profiles + ' profiles<br>' +
+                'BNG ' + p.bng_origin[0].toFixed(2) + ' E, ' + p.bng_origin[1].toFixed(2) + ' N · ' + p.elev_m.toFixed(2) + ' maOD' +
+              '</div>' +
+              '<div class="pill-row">' + pills.join('') + '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        const sel = document.getElementById('plot-select');
+        cat.plots.forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p.code;
+          opt.textContent = 'Plot ' + p.code + ' (' + p.records + ')';
+          sel.appendChild(opt);
+        });
+      }
+
+      function renderPlateFilters(cat) {
+        const bar = document.getElementById('plate-filters');
+        const plotsWithPlates = Array.from(new Set(
+          (cat.plates || []).map(f => f.split('-')[1])
+        )).sort();
+        const chips = ['ALL'].concat(plotsWithPlates);
+        bar.innerHTML = chips.map(code =>
+          '<button class="chip' + (code === activePlatePlot ? ' active' : '') + '" data-pplot="' + code + '" type="button">' +
+          (code === 'ALL' ? 'All Plates (' + cat.plates.length + ')' : 'Plot ' + code) +
+          '</button>'
+        ).join('');
+        bar.querySelectorAll('.chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activePlatePlot = btn.dataset.pplot;
+            bar.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === btn));
+            renderPlates(cat);
+          });
+        });
+      }
+
+      function renderPlates(cat) {
+        const byId = Object.fromEntries((cat.records || []).map(r => [r.id, r]));
+        const grid = document.getElementById('plates-grid');
+        const list = (cat.plates || []).filter(fname => {
+          if (activePlatePlot === 'ALL') return true;
+          return fname.includes('-' + activePlatePlot + '-');
+        });
+        grid.innerHTML = list.map((fname, idx) => {
+          const id = fname.replace(/\.png$/i, '');
+          const rec = byId[id];
+          const loading = idx < 4 ? 'eager' : 'lazy';
+          const tier = rec ? tierPill(rec.tier) : '';
+          const meta = rec
+            ? 'Depth ' + fmt(rec.depth_m) + ' m · Vol ' + fmt(rec.volume_m3) + ' m³ · Peak ' + fmt(rec.peak_sigma) + ' σ'
+            : 'Subsurface evidence plate';
+          return (
+            '<figure class="plate-card" data-src="./plates/' + fname + '" data-title="' + id + ' — ' + meta + '">' +
+              '<div class="plate-img-wrap">' +
+                '<img src="./plates/' + fname + '" alt="TARTARUS evidence plate ' + id + '" loading="' + loading + '">' +
+              '</div>' +
+              '<figcaption class="plate-cap">' +
+                '<span class="plate-id">' + id + '</span>' + tier +
+                '<span class="plate-sub">' + meta + '</span>' +
+              '</figcaption>' +
+            '</figure>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('.plate-card').forEach(card => {
+          card.addEventListener('click', () => openLightbox(card.dataset.src, card.dataset.title));
+        });
+      }
+
+      function renderTable() {
+        if (!catalogData) return;
+        const q = searchTerm.trim().toLowerCase();
+        const rows = (catalogData.records || []).filter(r => {
+          if (activeTier !== 'ALL' && r.tier !== activeTier) return false;
+          if (activePlot !== 'ALL' && r.plot !== activePlot) return false;
+          if (q && !(r.id.toLowerCase().includes(q) || (r.morphology || '').toLowerCase().includes(q))) return false;
+          return true;
+        });
+
+        rows.sort((a, b) => {
+          let va = a[sortKey];
+          let vb = b[sortKey];
+          if (sortKey === 'tier') {
+            va = TIER_RANK[va] ?? 99;
+            vb = TIER_RANK[vb] ?? 99;
+          }
+          if (va === null || va === undefined) return 1;
+          if (vb === null || vb === undefined) return -1;
+          if (typeof va === 'number' && typeof vb === 'number') return sortAsc ? va - vb : vb - va;
+          return sortAsc ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va));
+        });
+
+        const body = document.getElementById('catalog-body');
+        if (!rows.length) {
+          body.innerHTML = '<tr><td colspan="9" style="color:#9ca3af;text-align:center;padding:20px;">No targets match current filters.</td></tr>';
+          return;
+        }
+        body.innerHTML = rows.map(r => (
+          '<tr>' +
+            '<td><strong>' + r.id + '</strong></td>' +
+            '<td>' + r.plot + '</td>' +
+            '<td>' + tierPill(r.tier) + '</td>' +
+            '<td>' + fmt(r.depth_m) + '</td>' +
+            '<td>' + fmt(r.volume_m3) + '</td>' +
+            '<td>' + fmt(r.peak_sigma) + '</td>' +
+            '<td>' + fmt(r.ortho_dir1_peak_sigma) + '</td>' +
+            '<td>' + fmt(r.freq250_peak_sigma) + '</td>' +
+            '<td>' + (r.morphology || '—') + '</td>' +
+          '</tr>'
+        )).join('');
+      }
+
+      // Lightbox
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbTitle = document.getElementById('lb-title');
+      function openLightbox(src, title) {
+        lbImg.src = src;
+        lbTitle.textContent = title;
+        lb.classList.add('open');
+      }
+      function closeLightbox() { lb.classList.remove('open'); }
+      document.getElementById('lb-close').addEventListener('click', closeLightbox);
+      lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+      // Wire filters & sort
+      document.querySelectorAll('#tier-filters .chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTier = btn.dataset.tier;
+          document.querySelectorAll('#tier-filters .chip').forEach(c => c.classList.toggle('active', c === btn));
+          renderTable();
+        });
+      });
+      document.getElementById('plot-select').addEventListener('change', e => {
+        activePlot = e.target.value;
+        renderTable();
+      });
+      document.getElementById('search-input').addEventListener('input', e => {
+        searchTerm = e.target.value;
+        renderTable();
+      });
+      document.querySelectorAll('th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const k = th.dataset.sort;
+          if (sortKey === k) sortAsc = !sortAsc;
+          else { sortKey = k; sortAsc = (k === 'id' || k === 'plot' || k === 'tier' || k === 'morphology'); }
+          renderTable();
+        });
+      });
+
+      // 3D X-Ray Viewer (Three.js r128 with self-contained orbit/zoom)
+      function initViewer(vox, cat) {
+        const stage = document.getElementById('viewer-stage');
+        const status = document.getElementById('viewer-status');
+        if (typeof THREE === 'undefined') {
+          status.textContent = 'WebGL renderer unavailable offline';
+          return;
+        }
+        const W = stage.clientWidth || 800;
+        const H = stage.clientHeight || 420;
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 120);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(W, H);
+        stage.appendChild(renderer.domElement);
+
+        // Ground wireframe frame (Plot HE)
+        const xlen = vox.xlen || 7.6;
+        const ylen = vox.ylen || 24.0;
+        const frameGeom = new THREE.EdgesGeometry(new THREE.BoxGeometry(xlen, 2.5, ylen));
+        const frameMat = new THREE.LineBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.65 });
+        const frame = new THREE.LineSegments(frameGeom, frameMat);
+        frame.position.set(0, -1.25, 0);
+        scene.add(frame);
+
+        // Ground plane ticks
+        const surfGeom = new THREE.PlaneGeometry(xlen, ylen, 4, 12);
+        const surfMat = new THREE.MeshBasicMaterial({ color: 0x1e293b, wireframe: true, transparent: true, opacity: 0.28 });
+        const surf = new THREE.Mesh(surfGeom, surfMat);
+        surf.rotation.x = -Math.PI / 2;
+        scene.add(surf);
+
+        // Tier-1 emerald boxes on Plot HE
+        const boxGroup = new THREE.Group();
+        const heT1 = (cat.records || []).filter(r => r.plot === 'HE' && r.tier === 'TIER_1_CONFIRMED');
+        heT1.forEach(r => {
+          const cx = ((r.x_min + r.x_max) * 0.5) - xlen * 0.5;
+          const cz = ((r.y_min + r.y_max) * 0.5) - ylen * 0.5;
+          const cy = -((r.z_min + r.z_max) * 0.5);
+          const bGeom = new THREE.EdgesGeometry(new THREE.BoxGeometry(
+            Math.max(0.4, r.dx_m),
+            Math.max(0.25, r.dz_m),
+            Math.max(0.4, r.dy_m)
+          ));
+          const bMat = new THREE.LineBasicMaterial({ color: 0x34d399 });
+          const wire = new THREE.LineSegments(bGeom, bMat);
+          wire.position.set(cx, cy, cz);
+          boxGroup.add(wire);
+        });
+        scene.add(boxGroup);
+
+        // Point cloud (rebuildable on slider move)
+        let cloud = null;
+        function colorForSigma(s) {
+          const t = Math.max(0, Math.min(1, (s - 1.2) / 1.5));
+          // Amber -> Orange -> Cyan/White hot
+          return [
+            0.96,
+            0.35 + 0.55 * (1 - t),
+            0.10 + 0.72 * Math.max(0, t - 0.55)
+          ];
+        }
+
+        const sigmaSlider = document.getElementById('sigma-slider');
+        const depthSlider = document.getElementById('depth-slider');
+        const sigmaVal = document.getElementById('sigma-val');
+        const depthVal = document.getElementById('depth-val');
+
+        function rebuildCloud() {
+          const minS = parseFloat(sigmaSlider.value);
+          const maxD = parseFloat(depthSlider.value);
+          sigmaVal.textContent = minS.toFixed(2) + ' σ';
+          depthVal.textContent = maxD.toFixed(2) + ' m';
+
+          const pos = [];
+          const col = [];
+          for (let i = 0; i < vox.pts.length; i++) {
+            const p = vox.pts[i]; // [x, y, z_depth, sigma]
+            if (p[3] < minS || p[2] > maxD) continue;
+            pos.push(p[0], -p[2], p[1]);
+            const c = colorForSigma(p[3]);
+            col.push(c[0], c[1], c[2]);
+          }
+          if (cloud) {
+            scene.remove(cloud);
+            cloud.geometry.dispose();
+            cloud.material.dispose();
+          }
+          const geom = new THREE.BufferGeometry();
+          geom.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+          geom.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+          const mat = new THREE.PointsMaterial({
+            size: 0.28,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.85,
+            depthWrite: false
+          });
+          cloud = new THREE.Points(geom, mat);
+          scene.add(cloud);
+          status.textContent = (pos.length / 3).toLocaleString() + ' / ' + vox.pts.length.toLocaleString() + ' voxels · ' + heT1.length + ' Tier-1 boxes';
+        }
+
+        rebuildCloud();
+        sigmaSlider.addEventListener('input', rebuildCloud);
+        depthSlider.addEventListener('input', rebuildCloud);
+
+        const toggleBtn = document.getElementById('toggle-boxes');
+        toggleBtn.addEventListener('click', () => {
+          boxGroup.visible = !boxGroup.visible;
+          toggleBtn.textContent = boxGroup.visible ? 'Hide Tier-1 Boxes' : 'Show Tier-1 Boxes';
+        });
+
+        // Orbit controls (pointer + wheel)
+        let theta = 0.72, phi = 1.08, radius = 24;
+        let dragging = false, lastX = 0, lastY = 0, autoSpin = true;
+        const target = new THREE.Vector3(0, -1.0, 0);
+
+        function updateCam() {
+          const sinP = Math.sin(phi);
+          camera.position.set(
+            target.x + radius * sinP * Math.cos(theta),
+            target.y + radius * Math.cos(phi),
+            target.z + radius * sinP * Math.sin(theta)
+          );
+          camera.lookAt(target);
+        }
+        updateCam();
+
+        const dom = renderer.domElement;
+        dom.addEventListener('pointerdown', e => {
+          dragging = true;
+          autoSpin = false;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          dom.setPointerCapture(e.pointerId);
+        });
+        dom.addEventListener('pointermove', e => {
+          if (!dragging) return;
+          theta -= (e.clientX - lastX) * 0.008;
+          phi = Math.max(0.18, Math.min(Math.PI - 0.18, phi - (e.clientY - lastY) * 0.008));
+          lastX = e.clientX;
+          lastY = e.clientY;
+          updateCam();
+        });
+        dom.addEventListener('pointerup', () => { dragging = false; });
+        dom.addEventListener('wheel', e => {
+          e.preventDefault();
+          radius = Math.max(7, Math.min(48, radius + e.deltaY * 0.02));
+          updateCam();
+        }, { passive: false });
+
+        document.getElementById('reset-cam').addEventListener('click', () => {
+          theta = 0.72; phi = 1.08; radius = 24; autoSpin = true;
+          updateCam();
+        });
+
+        window.addEventListener('resize', () => {
+          const nw = stage.clientWidth || 800;
+          const nh = stage.clientHeight || 420;
+          camera.aspect = nw / nh;
+          camera.updateProjectionMatrix();
+          renderer.setSize(nw, nh);
+        });
+
+        function animate() {
+          requestAnimationFrame(animate);
+          if (autoSpin) {
+            theta += 0.002;
+            updateCam();
+          }
+          renderer.render(scene, camera);
+        }
+        animate();
+      }
+
+      // Boot
+      Promise.all([
+        fetch('./data/tartarus_catalog.json').then(r => r.json()),
+        fetch('./data/tartarus_voxels.json').then(r => r.json())
+      ]).then(([cat, vox]) => {
+        catalogData = cat;
+        renderKPIs(cat);
+        renderPlots(cat);
+        renderPlateFilters(cat);
+        renderPlates(cat);
+        renderTable();
+        initViewer(vox, cat);
+      }).catch(err => {
+        document.getElementById('viewer-status').textContent = 'Failed to load archive data: ' + err.message;
+      });
+    })();
+  </script>
+</body>
+</html>
