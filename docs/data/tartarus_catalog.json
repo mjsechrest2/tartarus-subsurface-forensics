@@ -1,10 +1,36 @@
 {
   "program": "TARTARUS",
-  "version": "1.0.0",
-  "site": "Hillside, Lancaster, UK (BNG SD 472 619)",
-  "source_doi": "10.5281/zenodo.8253179",
-  "total_profiles": 312,
-  "total_area_m2": 463.0,
+  "version": "1.1.0",
+  "site": "Multi-Site (Hillside, Lancaster, UK + 41PT283, Potter County, TX)",
+  "sites": [
+    {
+      "id": "hillside-uk",
+      "name": "Hillside, Lancaster, UK",
+      "region": "BNG SD 472 619 \u00b7 Lancashire, UK",
+      "source_doi": "10.5281/zenodo.8253179",
+      "source_url": "https://zenodo.org/records/8253179",
+      "plots": 6,
+      "profiles": 312,
+      "area_m2": 463.0,
+      "records": 71,
+      "acquisition": "Dual-axis ortho + multi-frequency (HE/HF) MAL\u00c5 .rd3"
+    },
+    {
+      "id": "41pt283-tx",
+      "name": "Antelope Creek Site 41PT283",
+      "region": "BLM Cross Bar \u00b7 Potter County, TX, USA",
+      "source_doi": "10.5281/zenodo.56354",
+      "source_url": "https://zenodo.org/records/56354",
+      "plots": 1,
+      "profiles": 29,
+      "area_m2": 196.0,
+      "records": 18,
+      "acquisition": "Single-axis zig-zag ASCII (nominal 60 ns / 400 MHz / 0.10 m/ns)"
+    }
+  ],
+  "source_doi": "10.5281/zenodo.8253179, 10.5281/zenodo.56354",
+  "total_profiles": 341,
+  "total_area_m2": 659.0,
   "plots": [
     {
       "code": "HA",
@@ -113,13 +139,31 @@
         "KILLED_EDGE_ARTIFACT": 3,
         "SINGLE_PASS_LEAD": 7
       }
+    },
+    {
+      "code": "TX-41PT283",
+      "site": "41PT283, Potter County, TX",
+      "size_m": "14.0 \u00d7 14.0",
+      "area_m2": 196.0,
+      "profiles": 29,
+      "bng_origin": null,
+      "elev_m": null,
+      "has_multifreq": false,
+      "has_ortho": false,
+      "source_doi": "10.5281/zenodo.56354",
+      "notes": "Single-axis zig-zag ASCII export (nominal 60 ns / 400 MHz / 0.10 m/ns; no GPS coords in metadata).",
+      "records": 18,
+      "tiers": {
+        "SINGLE_PASS_LEAD": 16,
+        "KILLED_EDGE_ARTIFACT": 2
+      }
     }
   ],
   "tier_counts": {
     "TIER_1_CONFIRMED": 2,
     "TIER_2_REPRODUCED": 18,
-    "SINGLE_PASS_LEAD": 35,
-    "KILLED_EDGE_ARTIFACT": 16
+    "SINGLE_PASS_LEAD": 51,
+    "KILLED_EDGE_ARTIFACT": 18
   },
   "plates": [
     "TAR-HA-001.png",
@@ -135,7 +179,11 @@
     "TAR-HE-006.png",
     "TAR-HE-008.png",
     "TAR-HF-001.png",
-    "TAR-HF-004.png"
+    "TAR-HF-004.png",
+    "TAR-TX-001.png",
+    "TAR-TX-002.png",
+    "TAR-TX-003.png",
+    "TAR-TX-010.png"
   ],
   "records": [
     {
@@ -166,7 +214,10 @@
       "freq250_peak_sigma": 2.61,
       "freq250_pass": true,
       "has_multifreq": true,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 1573,
@@ -196,7 +247,10 @@
       "freq250_peak_sigma": 1.87,
       "freq250_pass": true,
       "has_multifreq": true,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 2366,
@@ -226,7 +280,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 6147,
@@ -256,7 +313,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 5923,
@@ -286,7 +346,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 841,
@@ -316,7 +379,10 @@
       "freq250_peak_sigma": 1.36,
       "freq250_pass": false,
       "has_multifreq": true,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 2456,
@@ -346,7 +412,10 @@
       "freq250_peak_sigma": 1.6,
       "freq250_pass": false,
       "has_multifreq": true,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 683,
@@ -376,7 +445,10 @@
       "freq250_peak_sigma": 1.61,
       "freq250_pass": false,
       "has_multifreq": true,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 482,
@@ -406,7 +478,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 276,
@@ -436,7 +511,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 334,
@@ -466,7 +544,10 @@
       "freq250_peak_sigma": 1.14,
       "freq250_pass": false,
       "has_multifreq": true,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 1505,
@@ -496,7 +577,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 3602,
@@ -526,7 +610,10 @@
       "freq250_peak_sigma": 1.81,
       "freq250_pass": true,
       "has_multifreq": true,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 118,
@@ -556,7 +643,10 @@
       "freq250_peak_sigma": 1.92,
       "freq250_pass": true,
       "has_multifreq": true,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 103,
@@ -586,7 +676,10 @@
       "freq250_peak_sigma": 0.87,
       "freq250_pass": false,
       "has_multifreq": true,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 1218,
@@ -616,7 +709,10 @@
       "freq250_peak_sigma": 2.3,
       "freq250_pass": true,
       "has_multifreq": true,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 3590,
@@ -646,7 +742,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 125,
@@ -676,7 +775,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 210,
@@ -706,7 +808,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 503,
@@ -736,7 +841,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 599,
@@ -766,6 +874,174 @@
       "freq250_peak_sigma": 1.86,
       "freq250_pass": true,
       "has_multifreq": true,
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
+    },
+    {
+      "voxel_count": 1500,
+      "volume_m3": 1.46,
+      "x_m": 5.97,
+      "y_m": 3.39,
+      "depth_m": 1.4,
+      "dx_m": 1.38,
+      "dy_m": 1.83,
+      "dz_m": 1.97,
+      "x_min": 5.3,
+      "x_max": 6.56,
+      "y_min": 2.7,
+      "y_max": 4.39,
+      "z_min": 0.33,
+      "z_max": 2.29,
+      "peak_sigma": 2.94,
+      "mean_sigma": 1.51,
+      "aspect_ratio": 1.33,
+      "morphology": "COMPACT_MASS",
+      "id": "TAR-TX-001",
+      "site": "41PT283, Potter County, TX",
+      "plot": "TX-41PT283",
+      "tier": "SINGLE_PASS_LEAD",
+      "near_edge": false,
+      "ortho_dir1_peak_sigma": 0.0,
+      "ortho_dir1_pass": false,
+      "freq250_peak_sigma": 0.0,
+      "freq250_pass": false,
+      "has_multifreq": false,
+      "has_ortho": false,
+      "depth_nominal": true,
+      "geological_confirmation": false
+    },
+    {
+      "voxel_count": 996,
+      "volume_m3": 0.97,
+      "x_m": 8.76,
+      "y_m": 12.6,
+      "depth_m": 0.71,
+      "dx_m": 2.5,
+      "dy_m": 2.83,
+      "dz_m": 1.31,
+      "x_min": 7.69,
+      "x_max": 10.09,
+      "y_min": 11.3,
+      "y_max": 14.0,
+      "z_min": 0.33,
+      "z_max": 1.62,
+      "peak_sigma": 2.88,
+      "mean_sigma": 1.39,
+      "aspect_ratio": 1.13,
+      "morphology": "COMPACT_MASS",
+      "id": "TAR-TX-002",
+      "site": "41PT283, Potter County, TX",
+      "plot": "TX-41PT283",
+      "tier": "SINGLE_PASS_LEAD",
+      "near_edge": false,
+      "ortho_dir1_peak_sigma": 0.0,
+      "ortho_dir1_pass": false,
+      "freq250_peak_sigma": 0.0,
+      "freq250_pass": false,
+      "has_multifreq": false,
+      "has_ortho": false,
+      "depth_nominal": true,
+      "geological_confirmation": false
+    },
+    {
+      "voxel_count": 1771,
+      "volume_m3": 1.73,
+      "x_m": 3.77,
+      "y_m": 5.63,
+      "depth_m": 1.31,
+      "dx_m": 2.75,
+      "dy_m": 2.67,
+      "dz_m": 1.97,
+      "x_min": 2.77,
+      "x_max": 5.42,
+      "y_min": 3.88,
+      "y_max": 6.41,
+      "z_min": 0.33,
+      "z_max": 2.29,
+      "peak_sigma": 2.52,
+      "mean_sigma": 1.48,
+      "aspect_ratio": 1.03,
+      "morphology": "COMPACT_MASS",
+      "id": "TAR-TX-003",
+      "site": "41PT283, Potter County, TX",
+      "plot": "TX-41PT283",
+      "tier": "SINGLE_PASS_LEAD",
+      "near_edge": false,
+      "ortho_dir1_peak_sigma": 0.0,
+      "ortho_dir1_pass": false,
+      "freq250_peak_sigma": 0.0,
+      "freq250_pass": false,
+      "has_multifreq": false,
+      "has_ortho": false,
+      "depth_nominal": true,
+      "geological_confirmation": false
+    },
+    {
+      "voxel_count": 555,
+      "volume_m3": 0.54,
+      "x_m": 9.41,
+      "y_m": 13.0,
+      "depth_m": 1.85,
+      "dx_m": 2.38,
+      "dy_m": 2.0,
+      "dz_m": 1.12,
+      "x_min": 8.32,
+      "x_max": 10.59,
+      "y_min": 12.14,
+      "y_max": 14.0,
+      "z_min": 1.19,
+      "z_max": 2.29,
+      "peak_sigma": 2.52,
+      "mean_sigma": 1.43,
+      "aspect_ratio": 1.19,
+      "morphology": "COMPACT_MASS",
+      "id": "TAR-TX-004",
+      "site": "41PT283, Potter County, TX",
+      "plot": "TX-41PT283",
+      "tier": "SINGLE_PASS_LEAD",
+      "near_edge": false,
+      "ortho_dir1_peak_sigma": 0.0,
+      "ortho_dir1_pass": false,
+      "freq250_peak_sigma": 0.0,
+      "freq250_pass": false,
+      "has_multifreq": false,
+      "has_ortho": false,
+      "depth_nominal": true,
+      "geological_confirmation": false
+    },
+    {
+      "voxel_count": 142,
+      "volume_m3": 0.14,
+      "x_m": 2.97,
+      "y_m": 3.7,
+      "depth_m": 0.41,
+      "dx_m": 1.12,
+      "dy_m": 1.33,
+      "dz_m": 0.23,
+      "x_min": 2.27,
+      "x_max": 3.28,
+      "y_min": 3.2,
+      "y_max": 4.39,
+      "z_min": 0.33,
+      "z_max": 0.52,
+      "peak_sigma": 2.43,
+      "mean_sigma": 1.51,
+      "aspect_ratio": 1.19,
+      "morphology": "COMPACT_MASS",
+      "id": "TAR-TX-005",
+      "site": "41PT283, Potter County, TX",
+      "plot": "TX-41PT283",
+      "tier": "SINGLE_PASS_LEAD",
+      "near_edge": false,
+      "ortho_dir1_peak_sigma": 0.0,
+      "ortho_dir1_pass": false,
+      "freq250_peak_sigma": 0.0,
+      "freq250_pass": false,
+      "has_multifreq": false,
+      "has_ortho": false,
+      "depth_nominal": true,
       "geological_confirmation": false
     },
     {
@@ -796,7 +1072,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 107,
@@ -826,6 +1105,108 @@
       "freq250_peak_sigma": 1.63,
       "freq250_pass": false,
       "has_multifreq": true,
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
+    },
+    {
+      "voxel_count": 612,
+      "volume_m3": 0.6,
+      "x_m": 12.35,
+      "y_m": 10.81,
+      "depth_m": 1.09,
+      "dx_m": 1.88,
+      "dy_m": 2.33,
+      "dz_m": 1.55,
+      "x_min": 11.6,
+      "x_max": 13.37,
+      "y_min": 9.78,
+      "y_max": 11.98,
+      "z_min": 0.48,
+      "z_max": 2.0,
+      "peak_sigma": 2.06,
+      "mean_sigma": 1.28,
+      "aspect_ratio": 1.24,
+      "morphology": "COMPACT_MASS",
+      "id": "TAR-TX-006",
+      "site": "41PT283, Potter County, TX",
+      "plot": "TX-41PT283",
+      "tier": "SINGLE_PASS_LEAD",
+      "near_edge": false,
+      "ortho_dir1_peak_sigma": 0.0,
+      "ortho_dir1_pass": false,
+      "freq250_peak_sigma": 0.0,
+      "freq250_pass": false,
+      "has_multifreq": false,
+      "has_ortho": false,
+      "depth_nominal": true,
+      "geological_confirmation": false
+    },
+    {
+      "voxel_count": 309,
+      "volume_m3": 0.3,
+      "x_m": 4.27,
+      "y_m": 12.64,
+      "depth_m": 1.93,
+      "dx_m": 1.5,
+      "dy_m": 1.67,
+      "dz_m": 0.84,
+      "x_min": 3.53,
+      "x_max": 4.92,
+      "y_min": 11.98,
+      "y_max": 13.49,
+      "z_min": 1.48,
+      "z_max": 2.29,
+      "peak_sigma": 2.06,
+      "mean_sigma": 1.31,
+      "aspect_ratio": 1.11,
+      "morphology": "COMPACT_MASS",
+      "id": "TAR-TX-007",
+      "site": "41PT283, Potter County, TX",
+      "plot": "TX-41PT283",
+      "tier": "SINGLE_PASS_LEAD",
+      "near_edge": false,
+      "ortho_dir1_peak_sigma": 0.0,
+      "ortho_dir1_pass": false,
+      "freq250_peak_sigma": 0.0,
+      "freq250_pass": false,
+      "has_multifreq": false,
+      "has_ortho": false,
+      "depth_nominal": true,
+      "geological_confirmation": false
+    },
+    {
+      "voxel_count": 410,
+      "volume_m3": 0.4,
+      "x_m": 6.04,
+      "y_m": 11.61,
+      "depth_m": 0.63,
+      "dx_m": 2.0,
+      "dy_m": 2.67,
+      "dz_m": 0.8,
+      "x_min": 5.05,
+      "x_max": 6.94,
+      "y_min": 10.12,
+      "y_max": 12.65,
+      "z_min": 0.33,
+      "z_max": 1.1,
+      "peak_sigma": 2.05,
+      "mean_sigma": 1.23,
+      "aspect_ratio": 1.33,
+      "morphology": "COMPACT_MASS",
+      "id": "TAR-TX-008",
+      "site": "41PT283, Potter County, TX",
+      "plot": "TX-41PT283",
+      "tier": "SINGLE_PASS_LEAD",
+      "near_edge": false,
+      "ortho_dir1_peak_sigma": 0.0,
+      "ortho_dir1_pass": false,
+      "freq250_peak_sigma": 0.0,
+      "freq250_pass": false,
+      "has_multifreq": false,
+      "has_ortho": false,
+      "depth_nominal": true,
       "geological_confirmation": false
     },
     {
@@ -856,7 +1237,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 89,
@@ -886,6 +1270,42 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
+    },
+    {
+      "voxel_count": 720,
+      "volume_m3": 0.7,
+      "x_m": 7.1,
+      "y_m": 12.76,
+      "depth_m": 1.35,
+      "dx_m": 1.5,
+      "dy_m": 2.33,
+      "dz_m": 1.27,
+      "x_min": 6.43,
+      "x_max": 7.82,
+      "y_min": 11.47,
+      "y_max": 13.66,
+      "z_min": 0.76,
+      "z_max": 2.0,
+      "peak_sigma": 1.99,
+      "mean_sigma": 1.3,
+      "aspect_ratio": 1.56,
+      "morphology": "COMPACT_MASS",
+      "id": "TAR-TX-009",
+      "site": "41PT283, Potter County, TX",
+      "plot": "TX-41PT283",
+      "tier": "SINGLE_PASS_LEAD",
+      "near_edge": false,
+      "ortho_dir1_peak_sigma": 0.0,
+      "ortho_dir1_pass": false,
+      "freq250_peak_sigma": 0.0,
+      "freq250_pass": false,
+      "has_multifreq": false,
+      "has_ortho": false,
+      "depth_nominal": true,
       "geological_confirmation": false
     },
     {
@@ -916,6 +1336,108 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
+    },
+    {
+      "voxel_count": 323,
+      "volume_m3": 0.32,
+      "x_m": 12.52,
+      "y_m": 11.51,
+      "depth_m": 1.8,
+      "dx_m": 0.75,
+      "dy_m": 2.0,
+      "dz_m": 1.08,
+      "x_min": 12.23,
+      "x_max": 12.86,
+      "y_min": 10.29,
+      "y_max": 12.14,
+      "z_min": 1.24,
+      "z_max": 2.29,
+      "peak_sigma": 1.93,
+      "mean_sigma": 1.33,
+      "aspect_ratio": 2.67,
+      "morphology": "COMPACT_MASS",
+      "id": "TAR-TX-011",
+      "site": "41PT283, Potter County, TX",
+      "plot": "TX-41PT283",
+      "tier": "SINGLE_PASS_LEAD",
+      "near_edge": false,
+      "ortho_dir1_peak_sigma": 0.0,
+      "ortho_dir1_pass": false,
+      "freq250_peak_sigma": 0.0,
+      "freq250_pass": false,
+      "has_multifreq": false,
+      "has_ortho": false,
+      "depth_nominal": true,
+      "geological_confirmation": false
+    },
+    {
+      "voxel_count": 59,
+      "volume_m3": 0.06,
+      "x_m": 10.84,
+      "y_m": 10.36,
+      "depth_m": 2.21,
+      "dx_m": 0.62,
+      "dy_m": 0.83,
+      "dz_m": 0.19,
+      "x_min": 10.59,
+      "x_max": 11.1,
+      "y_min": 9.95,
+      "y_max": 10.63,
+      "z_min": 2.14,
+      "z_max": 2.29,
+      "peak_sigma": 1.93,
+      "mean_sigma": 1.36,
+      "aspect_ratio": 1.33,
+      "morphology": "COMPACT_MASS",
+      "id": "TAR-TX-012",
+      "site": "41PT283, Potter County, TX",
+      "plot": "TX-41PT283",
+      "tier": "SINGLE_PASS_LEAD",
+      "near_edge": false,
+      "ortho_dir1_peak_sigma": 0.0,
+      "ortho_dir1_pass": false,
+      "freq250_peak_sigma": 0.0,
+      "freq250_pass": false,
+      "has_multifreq": false,
+      "has_ortho": false,
+      "depth_nominal": true,
+      "geological_confirmation": false
+    },
+    {
+      "voxel_count": 136,
+      "volume_m3": 0.13,
+      "x_m": 10.9,
+      "y_m": 10.42,
+      "depth_m": 1.18,
+      "dx_m": 0.62,
+      "dy_m": 1.0,
+      "dz_m": 0.75,
+      "x_min": 10.72,
+      "x_max": 11.23,
+      "y_min": 9.95,
+      "y_max": 10.8,
+      "z_min": 0.86,
+      "z_max": 1.57,
+      "peak_sigma": 1.92,
+      "mean_sigma": 1.31,
+      "aspect_ratio": 1.6,
+      "morphology": "COMPACT_MASS",
+      "id": "TAR-TX-013",
+      "site": "41PT283, Potter County, TX",
+      "plot": "TX-41PT283",
+      "tier": "SINGLE_PASS_LEAD",
+      "near_edge": false,
+      "ortho_dir1_peak_sigma": 0.0,
+      "ortho_dir1_pass": false,
+      "freq250_peak_sigma": 0.0,
+      "freq250_pass": false,
+      "has_multifreq": false,
+      "has_ortho": false,
+      "depth_nominal": true,
       "geological_confirmation": false
     },
     {
@@ -946,6 +1468,42 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
+    },
+    {
+      "voxel_count": 157,
+      "volume_m3": 0.15,
+      "x_m": 2.46,
+      "y_m": 11.95,
+      "depth_m": 1.2,
+      "dx_m": 0.75,
+      "dy_m": 1.0,
+      "dz_m": 0.98,
+      "x_min": 2.27,
+      "x_max": 2.9,
+      "y_min": 11.47,
+      "y_max": 12.31,
+      "z_min": 0.76,
+      "z_max": 1.71,
+      "peak_sigma": 1.9,
+      "mean_sigma": 1.26,
+      "aspect_ratio": 1.33,
+      "morphology": "COMPACT_MASS",
+      "id": "TAR-TX-014",
+      "site": "41PT283, Potter County, TX",
+      "plot": "TX-41PT283",
+      "tier": "SINGLE_PASS_LEAD",
+      "near_edge": false,
+      "ortho_dir1_peak_sigma": 0.0,
+      "ortho_dir1_pass": false,
+      "freq250_peak_sigma": 0.0,
+      "freq250_pass": false,
+      "has_multifreq": false,
+      "has_ortho": false,
+      "depth_nominal": true,
       "geological_confirmation": false
     },
     {
@@ -976,7 +1534,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 1238,
@@ -1006,6 +1567,42 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
+    },
+    {
+      "voxel_count": 119,
+      "volume_m3": 0.12,
+      "x_m": 11.25,
+      "y_m": 12.39,
+      "depth_m": 2.11,
+      "dx_m": 0.88,
+      "dy_m": 1.5,
+      "dz_m": 0.33,
+      "x_min": 10.97,
+      "x_max": 11.73,
+      "y_min": 11.81,
+      "y_max": 13.16,
+      "z_min": 2.0,
+      "z_max": 2.29,
+      "peak_sigma": 1.89,
+      "mean_sigma": 1.37,
+      "aspect_ratio": 1.71,
+      "morphology": "COMPACT_MASS",
+      "id": "TAR-TX-015",
+      "site": "41PT283, Potter County, TX",
+      "plot": "TX-41PT283",
+      "tier": "SINGLE_PASS_LEAD",
+      "near_edge": false,
+      "ortho_dir1_peak_sigma": 0.0,
+      "ortho_dir1_pass": false,
+      "freq250_peak_sigma": 0.0,
+      "freq250_pass": false,
+      "has_multifreq": false,
+      "has_ortho": false,
+      "depth_nominal": true,
       "geological_confirmation": false
     },
     {
@@ -1036,6 +1633,42 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
+    },
+    {
+      "voxel_count": 483,
+      "volume_m3": 0.47,
+      "x_m": 5.92,
+      "y_m": 5.4,
+      "depth_m": 0.98,
+      "dx_m": 1.12,
+      "dy_m": 1.17,
+      "dz_m": 1.22,
+      "x_min": 5.55,
+      "x_max": 6.56,
+      "y_min": 4.89,
+      "y_max": 5.9,
+      "z_min": 0.38,
+      "z_max": 1.57,
+      "peak_sigma": 1.88,
+      "mean_sigma": 1.32,
+      "aspect_ratio": 1.04,
+      "morphology": "COMPACT_MASS",
+      "id": "TAR-TX-016",
+      "site": "41PT283, Potter County, TX",
+      "plot": "TX-41PT283",
+      "tier": "SINGLE_PASS_LEAD",
+      "near_edge": false,
+      "ortho_dir1_peak_sigma": 0.0,
+      "ortho_dir1_pass": false,
+      "freq250_peak_sigma": 0.0,
+      "freq250_pass": false,
+      "has_multifreq": false,
+      "has_ortho": false,
+      "depth_nominal": true,
       "geological_confirmation": false
     },
     {
@@ -1066,7 +1699,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 58,
@@ -1096,6 +1732,42 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
+    },
+    {
+      "voxel_count": 1221,
+      "volume_m3": 1.19,
+      "x_m": 8.79,
+      "y_m": 8.65,
+      "depth_m": 0.84,
+      "dx_m": 2.88,
+      "dy_m": 3.83,
+      "dz_m": 1.36,
+      "x_min": 7.06,
+      "x_max": 9.84,
+      "y_min": 7.25,
+      "y_max": 10.96,
+      "z_min": 0.33,
+      "z_max": 1.67,
+      "peak_sigma": 1.85,
+      "mean_sigma": 1.29,
+      "aspect_ratio": 1.33,
+      "morphology": "COMPACT_MASS",
+      "id": "TAR-TX-018",
+      "site": "41PT283, Potter County, TX",
+      "plot": "TX-41PT283",
+      "tier": "SINGLE_PASS_LEAD",
+      "near_edge": false,
+      "ortho_dir1_peak_sigma": 0.0,
+      "ortho_dir1_pass": false,
+      "freq250_peak_sigma": 0.0,
+      "freq250_pass": false,
+      "has_multifreq": false,
+      "has_ortho": false,
+      "depth_nominal": true,
       "geological_confirmation": false
     },
     {
@@ -1126,7 +1798,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 400,
@@ -1156,7 +1831,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 247,
@@ -1186,7 +1864,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 214,
@@ -1216,7 +1897,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 45,
@@ -1246,7 +1930,10 @@
       "freq250_peak_sigma": 1.46,
       "freq250_pass": false,
       "has_multifreq": true,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 166,
@@ -1276,7 +1963,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 54,
@@ -1306,7 +1996,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 1080,
@@ -1336,7 +2029,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 375,
@@ -1366,7 +2062,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 62,
@@ -1396,7 +2095,10 @@
       "freq250_peak_sigma": 0.6,
       "freq250_pass": false,
       "has_multifreq": true,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 86,
@@ -1426,7 +2128,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 67,
@@ -1456,7 +2161,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 67,
@@ -1486,7 +2194,10 @@
       "freq250_peak_sigma": 1.01,
       "freq250_pass": false,
       "has_multifreq": true,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 125,
@@ -1516,7 +2227,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 46,
@@ -1546,7 +2260,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 53,
@@ -1576,7 +2293,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 266,
@@ -1606,7 +2326,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 127,
@@ -1636,7 +2359,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 35,
@@ -1666,7 +2392,10 @@
       "freq250_peak_sigma": 0.54,
       "freq250_pass": false,
       "has_multifreq": true,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 270,
@@ -1696,7 +2425,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 39,
@@ -1726,7 +2458,10 @@
       "freq250_peak_sigma": 0.51,
       "freq250_pass": false,
       "has_multifreq": true,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 73,
@@ -1756,7 +2491,10 @@
       "freq250_peak_sigma": 1.05,
       "freq250_pass": false,
       "has_multifreq": true,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 32,
@@ -1786,7 +2524,10 @@
       "freq250_peak_sigma": 0.47,
       "freq250_pass": false,
       "has_multifreq": true,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 464,
@@ -1816,7 +2557,10 @@
       "freq250_peak_sigma": 1.96,
       "freq250_pass": true,
       "has_multifreq": true,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 240,
@@ -1846,7 +2590,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 107,
@@ -1876,7 +2623,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 205,
@@ -1906,6 +2656,42 @@
       "freq250_peak_sigma": 0.73,
       "freq250_pass": false,
       "has_multifreq": true,
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
+    },
+    {
+      "voxel_count": 71,
+      "volume_m3": 0.07,
+      "x_m": 13.97,
+      "y_m": 10.93,
+      "depth_m": 1.19,
+      "dx_m": 0.25,
+      "dy_m": 0.67,
+      "dz_m": 0.8,
+      "x_min": 13.87,
+      "x_max": 14.0,
+      "y_min": 10.63,
+      "y_max": 11.13,
+      "z_min": 0.81,
+      "z_max": 1.57,
+      "peak_sigma": 1.95,
+      "mean_sigma": 1.41,
+      "aspect_ratio": 2.67,
+      "morphology": "COMPACT_MASS",
+      "id": "TAR-TX-010",
+      "site": "41PT283, Potter County, TX",
+      "plot": "TX-41PT283",
+      "tier": "KILLED_EDGE_ARTIFACT",
+      "near_edge": true,
+      "ortho_dir1_peak_sigma": 0.0,
+      "ortho_dir1_pass": false,
+      "freq250_peak_sigma": 0.0,
+      "freq250_pass": false,
+      "has_multifreq": false,
+      "has_ortho": false,
+      "depth_nominal": true,
       "geological_confirmation": false
     },
     {
@@ -1936,6 +2722,42 @@
       "freq250_peak_sigma": 1.41,
       "freq250_pass": false,
       "has_multifreq": true,
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
+    },
+    {
+      "voxel_count": 342,
+      "volume_m3": 0.33,
+      "x_m": 0.14,
+      "y_m": 7.66,
+      "depth_m": 0.96,
+      "dx_m": 0.5,
+      "dy_m": 1.67,
+      "dz_m": 1.08,
+      "x_min": 0.0,
+      "x_max": 0.38,
+      "y_min": 6.92,
+      "y_max": 8.43,
+      "z_min": 0.48,
+      "z_max": 1.52,
+      "peak_sigma": 1.88,
+      "mean_sigma": 1.32,
+      "aspect_ratio": 3.33,
+      "morphology": "COMPACT_MASS",
+      "id": "TAR-TX-017",
+      "site": "41PT283, Potter County, TX",
+      "plot": "TX-41PT283",
+      "tier": "KILLED_EDGE_ARTIFACT",
+      "near_edge": true,
+      "ortho_dir1_peak_sigma": 0.0,
+      "ortho_dir1_pass": false,
+      "freq250_peak_sigma": 0.0,
+      "freq250_pass": false,
+      "has_multifreq": false,
+      "has_ortho": false,
+      "depth_nominal": true,
       "geological_confirmation": false
     },
     {
@@ -1966,7 +2788,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 143,
@@ -1996,7 +2821,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 103,
@@ -2026,7 +2854,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 93,
@@ -2056,7 +2887,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 124,
@@ -2086,7 +2920,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 77,
@@ -2116,7 +2953,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 107,
@@ -2146,7 +2986,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 30,
@@ -2176,7 +3019,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 234,
@@ -2206,7 +3052,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 38,
@@ -2236,7 +3085,10 @@
       "freq250_peak_sigma": 1.1,
       "freq250_pass": false,
       "has_multifreq": true,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     },
     {
       "voxel_count": 89,
@@ -2266,7 +3118,10 @@
       "freq250_peak_sigma": 0.0,
       "freq250_pass": false,
       "has_multifreq": false,
-      "geological_confirmation": false
+      "geological_confirmation": false,
+      "site": "Hillside, Lancaster, UK",
+      "has_ortho": true,
+      "depth_nominal": false
     }
   ]
 }
