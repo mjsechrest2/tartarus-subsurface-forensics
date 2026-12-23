@@ -1,6 +1,6 @@
 {
   "program": "TARTARUS",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "site": "Multi-Site (Hillside UK + 41PT283 TX + Shar Shaw Tag\u00e0 YK + Makgadikgadi BW)",
   "sites": [
     {
@@ -246,6 +246,7 @@
     "TAR-BW-007.png",
     "TAR-BW-017.png",
     "TAR-BW-018.png",
+    "TAR-BW-ERT.png",
     "TAR-HA-001.png",
     "TAR-HA-002.png",
     "TAR-HB-001.png",
@@ -4246,6 +4247,32 @@
       "site": "Hillside, Lancaster, UK",
       "has_ortho": true,
       "depth_nominal": false
+    }
+  ],
+  "multiphysics_ert": [
+    {
+      "id": "TAR-BW-ERT-A",
+      "site": "Makgadikgadi Pans, Botswana",
+      "source_file": "Line A_xyz.dat",
+      "source_doi": "10.5281/zenodo.22256874",
+      "cells": 25841,
+      "length_m": 1165.0,
+      "max_depth_m": 105.7,
+      "rho_min_ohm_m": 0.3,
+      "rho_max_ohm_m": 5.0,
+      "plate": "TAR-BW-ERT.png"
+    },
+    {
+      "id": "TAR-BW-ERT-B",
+      "site": "Makgadikgadi Pans, Botswana",
+      "source_file": "Line B_xyz.dat",
+      "source_doi": "10.5281/zenodo.22256874",
+      "cells": 11146,
+      "length_m": 1160.0,
+      "max_depth_m": 101.8,
+      "rho_min_ohm_m": 0.12,
+      "rho_max_ohm_m": 4.72,
+      "plate": "TAR-BW-ERT.png"
     }
   ]
 }
